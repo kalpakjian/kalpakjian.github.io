@@ -13,7 +13,6 @@ navbar:
       submenu:
         # 專題 = 一個標題頁 + 多個 HTML 頁（單頁文章不收在這裡，見首頁「文章」欄）
         - { name: 'CNN 專題：九篇圖解系列、課程筆記與實驗', link: '/cnn/', icon: 'iconfont icon-bookmark' }
-        - { name: 'OCR：正體中文書頁辨識與校對', link: '/ocr/', icon: 'iconfont icon-bookmark' }
         - { name: 'CNN 專題：十個實驗，和三次被推翻的假設', link: '/cnn-lab/', icon: 'iconfont icon-bookmark' }
         - { name: 'gpu-unlock 專題：NVIDIA 消費級卡那道「半速鎖」怎麼被打開的', link: '/gpu-unlock/', icon: 'iconfont icon-bookmark' }
         - { name: '從零打造一個 coding agent', link: '/coding-agent/', icon: 'iconfont icon-bookmark' }
