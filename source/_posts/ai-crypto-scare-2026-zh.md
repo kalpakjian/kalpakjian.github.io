@@ -93,6 +93,8 @@ banner_img: /img/covers/ai-crypto-scare-2026-zh.png
 
 那八家是 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle。Cloudflare 執行長 Matthew Prince 在 X 上補了一句：「不要忽略這件事，不要低估它。是的，我們被簡報過。是的，這是大事。不，我們現在還不能講細節。」
 
+同一段時間，Cloudflare 也把自家系統「全面後量子化」的內部期限從 2029 提前到 2027，理由就是這波研究。《金融時報》的報導則給了最簡潔的結論：這些發現<strong>並沒有危及 RSA-2048</strong>，但顯示 AI 可能比預期更快攻擊其他已經部署的方案。
+
 同一天、同一個政府，一邊說「不構成威脅」、一邊說「重大威脅」，看起來很矛盾。但 Cloudflare 執行長說得很清楚：<strong>那是兩件不同的事</strong>。安撫的是「已經公開的那四篇論文」；警告的是「還沒公開的其他發現」。後者沒有任何公開內容，只有一句「有東西」。
 
 <!-- FIGURE -->
@@ -243,6 +245,8 @@ banner_img: /img/covers/ai-crypto-scare-2026-zh.png
 
 SSH 這邊的版本號很容易記錯：OpenSSH <strong>9.0</strong>（2022）起預設就有後量子金鑰交換，但那是 sntrup761x25519-sha512；ML-KEM 版本 <strong>9.9</strong> 才加入，<strong>10.0</strong> 才成為預設，10.1 開始會對非後量子的連線跳警告。
 
+簽章也有進展：OpenSSH <strong>10.6</strong>（2026 年 10 月）開始提供混合式後量子簽章 `ssh-mldsa44-ed25519`（ML-DSA-44 加 Ed25519），10.6p2 進一步允許用在憑證上。要注意它實作的是 IETF 草案、還沒成為正式標準，金鑰格式可能再變——先拿來測試，不要急著把整批既有金鑰換掉。
+
 <strong>不要做的事</strong>：不要恐慌（政府自己的評估是不構成立即威脅）、不要自己發明密碼學、也不要因為這四篇論文就把 ML-KEM 換掉——那正是 CIRG（一個新成立、專門審查這類事件的密碼學家小組）、IBM 與 Cloudflare 一致反對的做法。
 
 ## 7. 資料來源
@@ -255,7 +259,9 @@ SSH 這邊的版本號很容易記錯：OpenSSH <strong>9.0</strong>（2022）�
 | 四篇論文與「與 RSA 無關」 | [securityweek.com](https://www.securityweek.com/amid-encryption-rumors-anthropic-reveals-ai-found-attack-on-pqc/) | 主題為 module lattice；攻擊為量子演算法；僅在特定縮放下更快 |
 | 2 的 1000 次方仍不夠 | [research.ibm.com](https://research.ibm.com/blog/anthropic-pqc-security) | 含 ring degree 與 rank 的說明 |
 | 時間表 | [postquantum.com](https://postquantum.com/security-pqc/nist-ir-8547-final/) | NIST IR 8547 定稿日 2026/10/27；2030 淘汰、2035 禁用；2031 起含 P-256 |
-| OpenSSH 版本 | [openssh.org](https://www.openssh.org/pq.html) | 9.0 預設 sntrup761x25519-sha512；9.9 加入 mlkem768x25519-sha256；10.0 預設 |
+| OpenSSH 版本 | [openssh.org](https://www.openssh.org/pq.html) | 9.0 預設 sntrup761x25519-sha512；9.9 加入 mlkem768x25519-sha256；10.0 預設；官方這頁還沒更新 10.6 的簽章 |
+| Cloudflare 提前到 2027 | [blog.cloudflare.com](https://blog.cloudflare.com/project-quantum-leap/) | 標題即「fully post-quantum in 2027」；比原規劃早兩年 |
+| OpenSSH 10.6 混合簽章 | [pqchandbook.com](https://pqchandbook.com/news/2026/openssh-hybrid-ml-dsa-signatures/) | 10.6 啟用 ssh-mldsa44-ed25519；10.6p2 允許用於 CA；IETF 尚無正式標準 |
 
 > <strong>查證說明</strong>：本文的日期、數字與引文在 2026-12-04 對照一手來源（政府新聞稿、IBM 研究部落格、OpenSSH 官方頁面）與媒體報導；「還有未公開的發現」一節只有匿名消息來源，文中已標明為未證實。
 >
