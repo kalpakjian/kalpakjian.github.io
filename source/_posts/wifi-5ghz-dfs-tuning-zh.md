@@ -64,7 +64,40 @@ banner_img: /img/covers/wifi-5ghz-dfs-tuning-zh.png
 
 ## 3. 量測：三個數字就夠判斷一條無線好不好
 
-我用 SSH 進去（原廠韌體的管理頁可以開 SSH，只開 LAN），只跑唯讀指令。真正有用的只有三組：
+### 3.0 前置：先把 SSH 入口打開
+
+原廠韌體的管理頁就能開 SSH，不需要刷第三方韌體。順序是這樣：
+
+1. 瀏覽器進管理頁：`http://<路由器 LAN IP>`（有些機型 HTTPS 在 `:8443`）。
+2. 左側 <strong>系統管理 → 系統</strong>（Administration → System）。
+3. 「啟用 SSH」選 <strong>LAN only</strong>。不要選 LAN &amp; WAN——那等於把管理介面掛到外網。
+4. 「SSH 連接埠」預設 22，也可改成 1024–65535。我這台用了非預設埠，所以每次連線都要帶 `-p`。
+5. 「允許使用密碼登入」：<strong>先留「是」</strong>。等金鑰驗證成功再考慮關掉；順序反了、公鑰又貼錯一個字，你就只剩 Web UI 這條退路。
+6. 「授權金鑰」：貼入下面產生的<strong>公鑰</strong>，必須是<strong>單行</strong>。
+7. 按<strong>頁面最下面</strong>那顆「套用」。我第一次只改了欄位沒按套用，埠根本沒開，還以為是防火牆擋的。
+
+本機產金鑰並登入：
+
+```sh
+ssh-keygen -t ed25519 -C "router-admin" -f ~/.ssh/router_ed25519
+cat ~/.ssh/router_ed25519.pub     # 整行貼進「授權金鑰」欄位
+ssh -p <你的埠> -i ~/.ssh/router_ed25519 <你的管理帳號>@<路由器 LAN IP>
+```
+
+三個一定會踩到的坑：
+
+- <strong>管理帳號不叫 `admin` 是常態</strong>（同一頁可以改）。改過之後就必須用新名稱登入，否則跳 `Permission denied (publickey,password)`，看起來像金鑰壞了，其實是帳號不存在——dropbear 不會告訴你兩者的差別。
+- <strong>改過埠就要帶 `-p`</strong>；用 `scp` 抓檔案時是大寫的 `-P`。
+- <strong>不要開 Telnet</strong>，那是明文傳輸，而且官方自己也不建議。
+
+> <strong>隱私提醒</strong>：`nvram` 備份檔裡有 Wi-Fi 密碼（`wpa_psk`）與管理員密碼雜湊，等同你家網路的鑰匙。<br />
+> 只用 `ssh ... cat` 抓回自己的電腦，<strong>不要貼進對話、共筆或 issue</strong>；本文所有數字都只取「統計結果」，不取任何識別資訊。<br />
+> 同理，私鑰（`router_ed25519`，沒有 `.pub` 那個檔）永遠不外流——要分享只給公鑰。
+
+### 3.1 三個數字就夠了
+
+連上之後只跑唯讀指令，真正有用的只有三組：
+
 
 **① 目前的頻道與頻寬**
 
