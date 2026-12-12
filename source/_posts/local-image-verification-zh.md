@@ -23,7 +23,7 @@ banner_img: /img/covers/local-image-verification-zh.png
 
 停手是最安全的做法，但不是唯一做法。真正要回答的問題是：<strong>「睇圖」這個動作，可不可以拆開，逐件交本地做？</strong>
 
-## 架構：三層，各管一件事
+## 架構：四層，各管一件事
 
 | 層 | 回答什麼 | 用什麼 | 可靠性 |
 |---|---|---|---|
@@ -34,7 +34,9 @@ banner_img: /img/covers/local-image-verification-zh.png
 
 關鍵是<strong>不要用第 ② 層去做第 ① 層的事</strong>：相似度再高，都唔等於「同一座建築」。相反，只要分類對，即使相似度低，都唔會認錯樓。
 
-## 第一層先試錯：像素比對為何不行
+<figure><svg viewBox="0 0 720 200" width="100%" role="img" aria-label="四層架構：身份、相似、成對判斷、接受" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;background:#f7f9fb;border:1px solid #d7dee6;border-radius:8px"><rect x="16" y="46" width="156" height="112" rx="10" fill="#ffffff" stroke="#0366d6" stroke-width="2"/><text x="94.0" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0366d6">① 身份</text><text x="94.0" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">Wikimedia 分類</text><text x="94.0" y="124" text-anchor="middle" font-size="11" fill="#5b6b7c">同一景物 → 硬保證</text><path d="M178 102 h18" stroke="#5b6b7c" stroke-width="1.6"/><path d="M196 102 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="204" y="46" width="156" height="112" rx="10" fill="#ffffff" stroke="#6f42c1" stroke-width="2"/><text x="282.0" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#6f42c1">② 相似</text><text x="282.0" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">CLIP 排序</text><text x="282.0" y="124" text-anchor="middle" font-size="11" fill="#5b6b7c">同分類內誰最似</text><path d="M366 102 h18" stroke="#5b6b7c" stroke-width="1.6"/><path d="M384 102 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="392" y="46" width="156" height="112" rx="10" fill="#ffffff" stroke="#d35400" stroke-width="2"/><text x="470.0" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#d35400">③ 成對判斷</text><text x="470.0" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">本機 VLM</text><text x="470.0" y="124" text-anchor="middle" font-size="11" fill="#5b6b7c">兩張係唔係同一座</text><path d="M554 102 h18" stroke="#5b6b7c" stroke-width="1.6"/><path d="M572 102 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="580" y="46" width="156" height="112" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><text x="658.0" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#2e7d32">④ 接受</text><text x="658.0" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">人眼五秒</text><text x="658.0" y="124" text-anchor="middle" font-size="11" fill="#5b6b7c">最後把關</text><text x="16" y="24" font-size="14" font-weight="700" fill="#2c3e50">四層分工：每層只答一條問題</text><text x="16" y="180" font-size="11" fill="#5b6b7c">分類錯 → 之後全錯；分數高 ≠ 同一景物；VLM 只做過濾（召回 0.44）；人眼收貨。</text></svg><figcaption>四層分工：每層只答一條問題，錯了就整條鏈歪。</figcaption></figure>
+
+## 先試錯：像素比對為何不行
 
 最直觀的做法是特徵點比對：SIFT／ORB 找關鍵點，再用 RANSAC 計「對得上的點」有幾多。用兩對已知正確的圖做標準答案，實測結果如下。
 
@@ -48,15 +50,17 @@ banner_img: /img/covers/local-image-verification-zh.png
 
 所以這條路只保留一個用途——<strong>自我檢查</strong>：同一張圖配自己，內點 3000，證明流程本身冇壞。
 
-## 第二層：用分類做「身份證」
+## 第①層：用分類做「身份證」
 
 Wikimedia 的分類體系，等於一個人工審核過的標籤庫：`Category:Cenotaph, Hong Kong` 裡的照片，一定係同一座紀念碑。這一層不靠像素，靠人工分類，所以可以當作硬保證。
 
 實作上要處理三件事：解析分類名（`Bishop's House` 係外國同名教堂，香港那座要另找）、抓授權與作者（CC BY-SA 要署名）、以及節流（Wikimedia 對密集請求很敏感，實測會被 429 封 IP）。
 
-## 第三層：CLIP 只負責排序
+## 第②層：CLIP 只負責排序
 
 CLIP 把圖片與文字映射到同一個向量空間，兩張圖的向量夾角，就是「語意相似度」。
+
+<figure><svg viewBox="0 0 720 300" width="100%" role="img" aria-label="SIFT 內點數與 CLIP 相似度對照" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;background:#f7f9fb;border:1px solid #d7dee6;border-radius:8px"><text x="16" y="24" font-size="14" font-weight="700" fill="#2c3e50">像素特徵 vs CLIP：同一任務，兩種尺度</text><rect x="16" y="44" width="330" height="228" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="181" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#2c3e50">SIFT／ORB 內點數：分唔開</text><text x="28" y="105" font-size="11" fill="#5b6b7c">ORB</text><rect x="104" y="92" width="18.2" height="18" rx="3" fill="#0366d6"/><rect x="104" y="113" width="26.0" height="18" rx="3" fill="#c0392b"/><text x="126.2" y="105" font-size="10" fill="#0366d6">7</text><text x="134.0" y="126" font-size="10" fill="#c0392b">10</text><text x="28" y="149" font-size="11" fill="#5b6b7c">SIFT</text><rect x="104" y="136" width="67.60000000000001" height="18" rx="3" fill="#0366d6"/><rect x="104" y="157" width="104.0" height="18" rx="3" fill="#c0392b"/><text x="175.60000000000002" y="149" font-size="10" fill="#0366d6">26</text><text x="212.0" y="170" font-size="10" fill="#c0392b">40</text><text x="28" y="193" font-size="11" fill="#5b6b7c">SIFT 雙向</text><rect x="104" y="180" width="1" height="18" rx="3" fill="#0366d6"/><rect x="104" y="201" width="1" height="18" rx="3" fill="#c0392b"/><text x="109" y="193" font-size="10" fill="#0366d6">0</text><text x="109" y="214" font-size="10" fill="#c0392b">0</text><text x="104" y="252" font-size="10" fill="#5b6b7c">藍＝正確配對　紅＝錯誤配對（錯配反而高分）</text><rect x="374" y="44" width="330" height="228" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="539" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#2c3e50">CLIP 相似度：分得開</text><text x="388" y="105" font-size="11" fill="#5b6b7c">同一景物</text><rect x="462" y="92" width="200.4" height="18" rx="3" fill="#2e7d32"/><text x="666.4" y="105" font-size="10" fill="#2e7d32">0.668</text><text x="388" y="149" font-size="11" fill="#5b6b7c">錯配 A</text><rect x="462" y="136" width="138.9" height="18" rx="3" fill="#c0392b"/><text x="604.9" y="149" font-size="10" fill="#c0392b">0.463</text><text x="388" y="193" font-size="11" fill="#5b6b7c">錯配 B</text><rect x="462" y="180" width="133.5" height="18" rx="3" fill="#c0392b"/><text x="599.5" y="193" font-size="10" fill="#c0392b">0.445</text><text x="462" y="252" font-size="10" fill="#5b6b7c">0–1 分；門檻 0.48，差額 &lt; 0.09 視為蒙混</text></svg><figcaption>左：像素內點數分唔開（錯配反而高分）；右：CLIP 分數分得開。</figcaption></figure>
 
 校準方法很簡單：拿一對已知正確的圖，與一對明顯無關的圖，看分數差幾多。
 
@@ -64,6 +68,8 @@ CLIP 把圖片與文字映射到同一個向量空間，兩張圖的向量夾角
 - ViT-L-14 覆核時，改成計<strong>差額</strong>：候選圖的分數，減去「隨機一張無關圖」的分數。差額低於 0.09，就當作靠分類蒙混過關，直接刪。
 
 結果：73 對之中刪走 9 對，餘 64 對；每對差額 0.10–0.62。
+
+<figure><svg viewBox="0 0 720 190" width="100%" role="img" aria-label="CLIP 分數門檻與過濾流程" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;background:#f7f9fb;border:1px solid #d7dee6;border-radius:8px"><text x="16" y="24" font-size="14" font-weight="700" fill="#2c3e50">分數尺：邊個範圍用得</text><rect x="40" y="78" width="640" height="22" rx="6" fill="#eef2f6"/><rect x="40" y="78" width="298.7" height="22" rx="6" fill="#c0392b" opacity="0.18"/><rect x="520.0" y="78" width="160.0" height="22" rx="6" fill="#2e7d32" opacity="0.18"/><line x1="317.3" y1="68" x2="317.3" y2="110" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="317.3" y="62" text-anchor="middle" font-size="10" fill="#c0392b">0.46 錯配上限</text><line x1="466.7" y1="68" x2="466.7" y2="110" stroke="#5b6b7c" stroke-width="1.5" stroke-dasharray="4 3"/><text x="466.7" y="62" text-anchor="middle" font-size="10" fill="#5b6b7c">0.60</text><line x1="520.0" y1="68" x2="520.0" y2="110" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3"/><text x="520.0" y="62" text-anchor="middle" font-size="10" fill="#2e7d32">0.65 直接採用</text><text x="189.3" y="130" text-anchor="middle" font-size="11" fill="#c0392b">丟棄</text><text x="408.0" y="130" text-anchor="middle" font-size="11" fill="#5b6b7c">交 VLM 判斷</text><text x="600.0" y="130" text-anchor="middle" font-size="11" fill="#2e7d32">採用</text><text x="40" y="162" font-size="10" fill="#5b6b7c">本次：73 →（差額刪 9）64 →（VLM 刪 23）41 →（救援 +6）47 對。</text></svg><figcaption>分數尺：0.48 以下丟棄、0.48–0.65 交 VLM、0.65 以上可直接採用。</figcaption></figure>
 
 ## 加上第三層：叫本地 VLM 看兩張圖
 
@@ -103,6 +109,8 @@ CLIP 只給你一個分數，它不會告訴你「這兩張其實是新舊兩座
 | 429 限流 | 連續請求被封 | 1 秒間隔＋指數退避，失敗自動重試 |
 
 ## 成果
+
+<figure><svg viewBox="0 0 720 150" width="100%" role="img" aria-label="配對流程與數量：73 到 47" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;background:#f7f9fb;border:1px solid #d7dee6;border-radius:8px"><text x="16" y="22" font-size="14" font-weight="700" fill="#2c3e50">實際跑一次的數量變化</text><rect x="18" y="44" width="150" height="66" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="93.0" y="72" text-anchor="middle" font-size="11" fill="#5b6b7c">分類＋CLIP</text><text x="93.0" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">73 對</text><path d="M172 77 h14" stroke="#5b6b7c" stroke-width="1.6"/><path d="M186 77 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="192" y="44" width="150" height="66" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="267.0" y="72" text-anchor="middle" font-size="11" fill="#5b6b7c">ViT-L-14 覆核</text><text x="267.0" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">64</text><path d="M346 77 h14" stroke="#5b6b7c" stroke-width="1.6"/><path d="M360 77 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="366" y="44" width="150" height="66" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="441.0" y="72" text-anchor="middle" font-size="11" fill="#5b6b7c">VLM 過濾</text><text x="441.0" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">41</text><path d="M520 77 h14" stroke="#5b6b7c" stroke-width="1.6"/><path d="M534 77 l-6 -4 v8 z" fill="#5b6b7c"/><rect x="540" y="44" width="150" height="66" rx="10" fill="#ffffff" stroke="#d7dee6"/><text x="615.0" y="72" text-anchor="middle" font-size="11" fill="#5b6b7c">救援 qwen4</text><text x="615.0" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">47</text></svg><figcaption>實跑一次：73 →（差額刪 9）64 →（VLM 刪 23）41 →（救援 +6）47。</figcaption></figure>
 
 47 組對照全部下載、以 base64 內嵌（完全離線可讀），黑白照片加橙色外框，一眼分得出邊張係外加。單檔 HTML 24.7 MB，159 張原書圖加 47 張對照，206 個圖檔零遺漏。
 
