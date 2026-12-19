@@ -378,6 +378,30 @@ kukkiri restore in.mp4 -o out.mp4 --model kiyo-ltx-v1.2 --sensitivity high --ltx
 3. <strong>邊界是最常見的瑕疵</strong>：框剛好切在皮膚紋理上，會有色差或紋理斷裂；調 `--sensitivity` 與 `--threshold` 比調模型有用。
 4. <strong>只拿來處理你有權處理的內容</strong> —— 這篇只討論技術與效能，不提供素材。
 
+## 題外話：tensor 解鎖（nv-uefi-unlocker）對這條流水線有用嗎？
+
+RTX 40 系的 tensor 半速鎖被 UEFI 開機前解掉之後，直覺會問：LTX 那七成時間是不是會一起變快？把 kukkiri 的路徑拆開看，答案是<strong>幾乎不會</strong>。
+
+解鎖動的是 <strong>FP16 / BF16 / TF32（搭 FP32 累加）</strong> 的 tensor 指令發射率。同一張 RTX 4090 上 cuBLAS 的配對實測（nv-uefi-unlocker issue #80）：
+
+| 精度路徑 | 解鎖後實際 GEMM 增益 |
+|---|---|
+| TF32 | 約 2× |
+| FP8 / FP16 | 約 1.1–1.3×（BF16 幾乎持平） |
+| <strong>INT8 / dp4a / FFMA / FP16 累加</strong> | <strong>完全沒變</strong> |
+
+而 kukkiri 的 LTX 主路徑剛好是 INT8：
+
+- `kukkiri/ltx.py` 的 `Int8Linear.forward`：rows > 16 就走 `torch._int_mm(q, self.weight.t())`，即 INT8→INT32 的 tensor core GEMM；attention 也用 comfy-kitchen 的 int8 kernel。
+- 權重檔 `kiyo-ltx-v1-transformer.safetensors` 是 12.45 GB ÷ 48 塊 ≈ 0.26 GB／塊，換算 22B 模型約 0.5 byte／參數 —— 就是 int8。
+- 進度條的時間配額（`remaster.py` 的 `STAGED_SPANS`）：detect 0–15%、<strong>ltx 15–85%</strong>、remaster 85–100% → 七成時間在 INT8 上，解鎖對它是 0。
+
+剩下三成是 RF-DETR 偵測與 kiyo BasicVSR++（fp16 TensorRT、卷積為主、吃記憶體頻寬）。就算照最好的 +30% 算，總時間也只少<strong>約 3–7%</strong>，實際大概 2–3%。而且 LTX 每一步還要把 25 塊沒常駐的權重從 RAM 經 PCIe 串流（日誌自己寫 `23 of 48 model blocks on the GPU, the rest streamed from RAM`）—— 那是 PCIe 頻寬，不是 tensor 發射率。
+
+代價倒是很實在：UEFI DXE driver、要關 Secure Boot、USB 開機、<strong>斷電就失效</strong>（每次冷開機要重來一次），無人值守的夜跑沒辦法這樣玩。結論：想更快，先動真實的旋鈕而不是韌體 —— 例如 `KUKKIRI_LTX_RESIDENT_BLOCKS`（預設 23／48，卡片實際只用 16／24 GB，還有約 7 GB 可以多塞幾塊、少串流幾塊）。
+
+（tensor 解鎖本身的完整查核：<a href="/2026/10/25/rtx40-tensor-unlock-fact-check/">RTX 40 系 Tensor 解鎖事實查核</a>。）
+
 ## 延伸
 
 - kukkiri（原始碼與說明）：<https://github.com/treehog2/kukkiri>
