@@ -1,5 +1,5 @@
 ---
-title: kiyo-ltx 馬賽克還原：從安裝到批次的 7 條實測（RTX 4090）
+title: kiyo-ltx 馬賽克還原：從安裝到批次的 26 條實測（RTX 4090）
 date: 2026-12-19 20:00:00
 categories:
   - AI 研究札記
@@ -17,8 +17,8 @@ banner_img: /img/covers/kiyo-ltx-mosaic-restore-zh.png
 ---
 
 > 一句話：<strong>馬賽克不是被「還原」，是被「重新畫出來」</strong>。<br />
-> 這篇把一條 2 小時的 1080p 影片，從安裝、設定到批次執行的整套路徑寫完：實測 7 條片、814 分鐘、平均 1.44× 片長。<br />
-> 最有用的一條定律：<strong>覆蓋率每多 10 個百分點，耗時倍數就多約 0.5×</strong>，以及七個會讓你白跑好幾小時的坑。
+> 這篇把一條 2 小時的 1080p 影片，從安裝、設定到批次執行的整套路徑寫完：累計實測 26 條片、53.5 小時影片、加權平均 1.02× 片長。<br />
+> 最有用的一條定律：<strong>覆蓋率每多 10 個百分點，耗時倍數就多約 0.4×</strong>，以及七個會讓你白跑好幾小時的坑。
 
 ## 先講人話：馬賽克抹掉的是「資訊」
 
@@ -209,52 +209,128 @@ kukkiri restore in.mp4 -o out.mp4 --model kiyo-ltx-v1.2 --sensitivity high --ltx
 
 腳本內建 `SetThreadExecutionState` 阻止系統睡眠 —— 這一條是被真實事故逼出來的（見下面的坑）。
 
-## 實測：七條片、814 分鐘
+## 實測：26 條片、53.5 小時
 
-同一個模型、同一張 RTX 4090，七條片從 98 分鐘到 134 分鐘：
+同一個模型、同一張 RTX 4090，26 條片由 98 分鐘到 169 分鐘長；單條實際運算 63 分鐘到 297 分鐘：
 
 <!-- FIGURE -->
 <figure style="margin:20px 0;padding:14px 12px;background:#0d1117;border:1px solid #222b36;border-radius:12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-label="圖 3：七條影片的耗時倍數（實際耗時除以片長） (fig3)" style="width:100%;height:auto;display:block">
-<rect x="0.75" y="0.75" width="978.5" height="518.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
-<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">七條實測：耗時 ÷ 片長</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" role="img" aria-label="圖 3：26 條影片的耗時倍數（實際運算時間除以片長），按倍數排序 (fig3)" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="978.5" height="608.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">26 條實測：耗時 ÷ 片長（按倍數排序）</text>
 <text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">藍＝預設參數（LtxMinSize 9、同碼率）；青＝LtxMinSize 20、Bitrate 8。粉線是 1.0×</text>
-<text x="48" y="147" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">VEMA-126</text>
-<text x="168" y="147" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">98 分</text>
-<rect x="292.0" y="128" width="134.7304347826087" height="26" rx="5" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
-<text x="434.7304347826087" y="146" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.27×</text>
-<text x="48" y="193" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-4</text>
-<text x="168" y="193" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">106 分</text>
-<rect x="292.0" y="174" width="185.6521739130435" height="26" rx="5" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
-<text x="485.6521739130435" y="192" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.75×</text>
-<text x="48" y="239" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-2</text>
-<text x="168" y="239" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">108.8 分</text>
-<rect x="292.0" y="220" width="181.40869565217392" height="26" rx="5" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
-<text x="481.40869565217395" y="238" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.71×</text>
-<text x="48" y="285" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-062</text>
-<text x="168" y="285" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.6 分</text>
-<rect x="292.0" y="266" width="116.69565217391306" height="26" rx="5" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
-<text x="416.69565217391306" y="284" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.10×</text>
-<text x="48" y="331" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-3</text>
-<text x="168" y="331" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">131.2 分</text>
-<rect x="292.0" y="312" width="106.08695652173914" height="26" rx="5" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
-<text x="406.0869565217391" y="330" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.00×</text>
-<text x="48" y="377" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-5</text>
-<text x="168" y="377" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">134 分</text>
-<rect x="292.0" y="358" width="236.57391304347829" height="26" rx="5" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
-<text x="536.5739130434783" y="376" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2.23×</text>
-<text x="48" y="423" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-064</text>
-<text x="168" y="423" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">117.7 分</text>
-<rect x="292.0" y="404" width="105.02608695652175" height="26" rx="5" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
-<text x="405.02608695652174" y="422" font-size="12.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.99×</text>
-<path d="M 398.0869565217391 112 L 398.0869565217391 448" fill="none" stroke="#f472b6" stroke-width="1.6"/>
-<text x="404.0869565217391" y="110" font-size="12" fill="#f472b6" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.0×</text>
-<circle cx="55" cy="476" r="7" fill="#58a6ff"/>
-<text x="70" y="480" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">預設：LtxMinSize 9、同碼率</text>
-<circle cx="355" cy="476" r="7" fill="#2dd4bf"/>
-<text x="370" y="480" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">LtxMinSize 20、Bitrate 8</text>
+<text x="48" y="122" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-096</text>
+<text x="168" y="122" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.6 分</text>
+<rect x="236.0" y="110" width="55.1" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="121" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.53×</text>
+<text x="48" y="139" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-742</text>
+<text x="168" y="139" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">120.0 分</text>
+<rect x="236.0" y="127" width="63.9" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="138" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.61×</text>
+<text x="48" y="156" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDV-040</text>
+<text x="168" y="156" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">119.5 分</text>
+<rect x="236.0" y="144" width="72.9" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="155" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.70×</text>
+<text x="48" y="173" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-560-C</text>
+<text x="168" y="173" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">119.5 分</text>
+<rect x="236.0" y="161" width="73.8" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="172" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.71×</text>
+<text x="48" y="190" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-730</text>
+<text x="168" y="190" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">120.8 分</text>
+<rect x="236.0" y="178" width="75.9" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="189" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.73×</text>
+<text x="48" y="207" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-670</text>
+<text x="168" y="207" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">159.1 分</text>
+<rect x="236.0" y="195" width="76.2" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="206" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.73×</text>
+<text x="48" y="224" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-645</text>
+<text x="168" y="224" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">169.2 分</text>
+<rect x="236.0" y="212" width="77.5" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="223" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.74×</text>
+<text x="48" y="241" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIMK-055</text>
+<text x="168" y="241" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.8 分</text>
+<rect x="236.0" y="229" width="77.7" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="240" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.74×</text>
+<text x="48" y="258" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-560</text>
+<text x="168" y="258" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">119.5 分</text>
+<rect x="236.0" y="246" width="79.2" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="257" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.76×</text>
+<text x="48" y="275" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-047</text>
+<text x="168" y="275" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.0 分</text>
+<rect x="236.0" y="263" width="87.3" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="274" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.83×</text>
+<text x="48" y="292" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-102</text>
+<text x="168" y="292" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.5 分</text>
+<rect x="236.0" y="280" width="92.3" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="291" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.88×</text>
+<text x="48" y="309" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEK-077</text>
+<text x="168" y="309" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.4 分</text>
+<rect x="236.0" y="297" width="98.8" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="308" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.94×</text>
+<text x="48" y="326" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-064</text>
+<text x="168" y="326" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">117.7 分</text>
+<rect x="236.0" y="314" width="102.9" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="325" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.98×</text>
+<text x="48" y="343" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-369</text>
+<text x="168" y="343" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">167.6 分</text>
+<rect x="236.0" y="331" width="104.0" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.5" y="342" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.99×</text>
+<text x="48" y="360" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-837</text>
+<text x="168" y="360" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">121.2 分</text>
+<rect x="236.0" y="348" width="104.6" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="346.6" y="359" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.00×</text>
+<text x="48" y="377" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">SNIS-956</text>
+<text x="168" y="377" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">119.9 分</text>
+<rect x="236.0" y="365" width="109.7" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="351.7" y="376" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.05×</text>
+<text x="48" y="394" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MIDE-719</text>
+<text x="168" y="394" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.0 分</text>
+<rect x="236.0" y="382" width="109.7" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="351.7" y="393" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.05×</text>
+<text x="48" y="411" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-062</text>
+<text x="168" y="411" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">118.7 分</text>
+<rect x="236.0" y="399" width="114.2" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="356.2" y="410" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.09×</text>
+<text x="48" y="428" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-3</text>
+<text x="168" y="428" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">131.2 分</text>
+<rect x="236.0" y="416" width="118.3" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="360.3" y="427" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.13×</text>
+<text x="48" y="445" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">SSNI-070</text>
+<text x="168" y="445" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">117.8 分</text>
+<rect x="236.0" y="433" width="122.6" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="364.6" y="444" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.17×</text>
+<text x="48" y="462" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">TEAM-063</text>
+<text x="168" y="462" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">116.5 分</text>
+<rect x="236.0" y="450" width="126.2" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="368.2" y="461" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.21×</text>
+<text x="48" y="479" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">VEMA-126</text>
+<text x="168" y="479" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">98.0 分</text>
+<rect x="236.0" y="467" width="132.7" height="13" rx="3" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
+<text x="374.7" y="478" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.27×</text>
+<text x="48" y="496" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">SSNI-093</text>
+<text x="168" y="496" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">117.3 分</text>
+<rect x="236.0" y="484" width="135.2" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="377.2" y="495" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.29×</text>
+<text x="48" y="513" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-2</text>
+<text x="168" y="513" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">108.8 分</text>
+<rect x="236.0" y="501" width="178.8" height="13" rx="3" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
+<text x="420.8" y="512" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.71×</text>
+<text x="48" y="530" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-4</text>
+<text x="168" y="530" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">106.0 分</text>
+<rect x="236.0" y="518" width="182.5" height="13" rx="3" fill="#58a6ff" stroke="#58a6ff" stroke-width="0"/>
+<text x="424.5" y="529" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.75×</text>
+<text x="48" y="547" font-size="11.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">OFJE-174-5</text>
+<text x="168" y="547" font-size="10.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">134.0 分</text>
+<rect x="236.0" y="535" width="231.9" height="13" rx="3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="0"/>
+<text x="473.9" y="546" font-size="11" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2.22×</text>
+<path d="M 340.5454545454545 112 L 340.5454545454545 552" fill="none" stroke="#f472b6" stroke-width="1.4"/>
+<text x="345.5454545454545" y="103" font-size="11" fill="#f472b6" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.0×</text>
+<circle cx="55" cy="578" r="7" fill="#58a6ff"/>
+<text x="70" y="582" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">預設：LtxMinSize 9、同碼率</text>
+<circle cx="385" cy="578" r="7" fill="#2dd4bf"/>
+<text x="400" y="582" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">LtxMinSize 20、Bitrate 8</text>
 </svg>
-<figcaption style="font-size:13.5px;color:#9aa7b4;margin-top:10px;line-height:1.65;text-align:left">圖 3：同一批片，倍數從 0.99× 到 2.23×，差別主要來自馬賽克覆蓋率；LtxMinSize 20 把低覆蓋率的片壓到約 1.0×。</figcaption>
+<figcaption style="font-size:13.5px;color:#9aa7b4;margin-top:10px;line-height:1.65;text-align:left">圖 3：26 條片按耗時倍數排序，由 0.53× 到 2.22×；全期加權平均 1.02×、中位數 0.99×。藍點三條是 12/18 的預設參數，其餘是 LtxMinSize 20、Bitrate 8。</figcaption>
 </figure>
 <!-- /FIGURE -->
 
@@ -263,13 +339,36 @@ kukkiri restore in.mp4 -o out.mp4 --model kiyo-ltx-v1.2 --sensitivity high --ltx
 | VEMA-126 | 98.0 分 | 7,459 s | 1.27× | 53% | 2.99 GB | 預設 |
 | OFJE-174-4 | 106.0 分 | 11,106 s | 1.75× | 67% | 3.19 GB | 預設 |
 | OFJE-174-2 | 108.8 分 | 11,161 s | 1.71× | 70% | 3.29 GB | 預設 |
-| TEAM-062 | 118.6 分 | 7,842 s | 1.10× | 52% | 6.82 GB | 20 / 8 |
-| OFJE-174-3 | 131.2 分 | 7,874 s | 1.00× | — | 7.50 GB | 20 / 8 |
-| OFJE-174-5 | 134.0 分 | 17,918 s | 2.23× | 73% | 7.66 GB | 20 / 8 |
-| TEAM-064 | 117.7 分 | 7,007 s | 0.99× | 55% | 6.68 GB | 20 / 8 |
+| TEAM-062 | 118.7 分 | 7,776 s | 1.09× | 52% | 6.82 GB | 20 / 8 |
+| OFJE-174-3 | 131.2 分 | 8,916 s | 1.13× | — | 7.50 GB | 20 / 8 |
+| OFJE-174-5 | 134.0 分 | 17,832 s | 2.22× | 73% | 7.66 GB | 20 / 8 |
+| TEAM-064 | 117.7 分 | 6,948 s | 0.98× | 55% | 6.68 GB | 20 / 8 |
+| SSNI-070 | 117.8 分 | 8,285 s | 1.17× | 59% | 6.73 GB | 20 / 8 |
+| TEAM-063 | 116.5 分 | 8,442 s | 1.21× | 52% | 6.72 GB | 20 / 8 |
+| SSNI-093 | 117.3 分 | 9,097 s | 1.29× | 54% | 6.76 GB | 20 / 8 |
+| SNIS-956 | 119.9 分 | 7,542 s | 1.05× | 48% | 6.85 GB | 20 / 8 |
+| TEAM-102 | 118.5 分 | 6,278 s | 0.88× | 47% | 6.81 GB | 20 / 8 |
+| TEAM-096 | 118.6 分 | 3,754 s | 0.53× | 52% | 6.80 GB | 20 / 8 |
+| TEAM-047 | 118.0 分 | 5,917 s | 0.83× | 48% | 6.81 GB | 20 / 8 |
+| MIDE-670 | 159.1 分 | 6,960 s | 0.73× | 52% | 9.08 GB | 20 / 8 |
+| MIDE-560-C | 119.5 分 | 5,064 s | 0.71× | 46% | 6.77 GB | 20 / 8 |
+| MIDE-742 | 120.0 分 | 4,398 s | 0.61× | 38% | 6.89 GB | 20 / 8 |
+| MIDE-719 | 118.0 分 | 7,424 s | 1.05× | 59% | 6.81 GB | 20 / 8 |
+| MIMK-055 | 118.8 分 | 5,295 s | 0.74× | 39% | 6.82 GB | 20 / 8 |
+| MIDE-369 | 167.6 分 | 10,000 s | 0.99× | 55% | 9.50 GB | 20 / 8 |
+| TEK-077 | 118.4 分 | 6,718 s | 0.94× | 47% | 6.82 GB | 20 / 8 |
+| MIDE-645 | 169.2 分 | 7,522 s | 0.74× | 41% | 9.69 GB | 20 / 8 |
+| MIDV-040 | 119.5 分 | 4,999 s | 0.70× | 50% | 6.89 GB | 20 / 8 |
+| MIDE-560 | 119.5 分 | 5,435 s | 0.76× | 46% | 6.89 GB | 20 / 8 |
+| MIDE-730 | 120.8 分 | 5,265 s | 0.73× | 41% | 6.96 GB | 20 / 8 |
+| MIDE-837 | 121.2 分 | 7,280 s | 1.00× | 54% | 6.99 GB | 20 / 8 |
 
-合計 **814 分鐘影片、實際運算 19 小時 33 分**（牆鐘 20 小時 12 分，含一次 39 分鐘的系統睡眠），
-加權平均 **1.44×**、中位數 **1.27×**。
+合計 **26 條片、53.5 小時影片（3,212 分鐘）、實際運算 54.7 小時**（牆鐘 56.0 小時），
+加權平均 **1.02×**、中位數 **0.99×**。
+
+首批 7 條（12/18–12/19）加權 **1.46×**、中位數 **1.27×**；12/20 之後的 19 條降到加權 **0.87×**、中位數 **0.83×**。
+同期間共跑了 52 次（含 12/18 的 40 秒 smoke test）：27 次成功、12 次 failed、9 次 precheck-skip、2 次 no-mosaic、2 次 corrupt-source。
+（2026-12-22 更新：補入 12/20–12/22 再跑的 19 條。）
 
 另外做了一次「合成馬賽克 + 有真值」的量化驗證（121 幀 720p、只比對被塗的區域）：
 
@@ -285,76 +384,98 @@ kukkiri restore in.mp4 -o out.mp4 --model kiyo-ltx-v1.2 --sensitivity high --ltx
 
 <!-- FIGURE -->
 <figure style="margin:20px 0;padding:14px 12px;background:#0d1117;border:1px solid #222b36;border-radius:12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="圖 4：馬賽克覆蓋率與耗時倍數的關係（兩組參數） (fig4)" style="width:100%;height:auto;display:block">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="圖 4：馬賽克覆蓋率與耗時倍數的關係（25 條有覆蓋率紀錄） (fig4)" style="width:100%;height:auto;display:block">
 <rect x="0.75" y="0.75" width="978.5" height="468.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
-<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">覆蓋率決定時間，參數決定斜率</text>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">覆蓋率決定時間（25 條；灰線＝線性擬合）</text>
 <text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">橫軸：還原幀數 ÷ 總幀數；縱軸：實際耗時 ÷ 片長</text>
 <path d="M 110.0 400.0 L 110.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="110.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">45%</text>
-<path d="M 225.71428571428572 400.0 L 225.71428571428572 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="225.71428571428572" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">50%</text>
-<path d="M 341.42857142857144 400.0 L 341.42857142857144 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="341.42857142857144" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">55%</text>
-<path d="M 457.1428571428571 400.0 L 457.1428571428571 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="457.1428571428571" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">60%</text>
-<path d="M 572.8571428571429 400.0 L 572.8571428571429 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="572.8571428571429" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">65%</text>
-<path d="M 688.5714285714286 400.0 L 688.5714285714286 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="688.5714285714286" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">70%</text>
-<path d="M 804.2857142857142 400.0 L 804.2857142857142 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="804.2857142857142" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">75%</text>
+<text x="110.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">35%</text>
+<path d="M 200.0 400.0 L 200.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="200.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">40%</text>
+<path d="M 290.0 400.0 L 290.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="290.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">45%</text>
+<path d="M 380.0 400.0 L 380.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="380.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">50%</text>
+<path d="M 470.0 400.0 L 470.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="470.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">55%</text>
+<path d="M 560.0 400.0 L 560.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="560.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">60%</text>
+<path d="M 650.0 400.0 L 650.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="650.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">65%</text>
+<path d="M 740.0 400.0 L 740.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="740.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">70%</text>
+<path d="M 830.0 400.0 L 830.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="830.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">75%</text>
 <path d="M 920.0 400.0 L 920.0 130.0" fill="none" stroke="#1e2530" stroke-width="1"/>
 <text x="920.0" y="420.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">80%</text>
-<path d="M 110.0 366.25 L 920.0 366.25" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="98.0" y="370.25" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1×</text>
-<path d="M 110.0 281.875 L 920.0 281.875" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="98.0" y="285.875" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.5×</text>
-<path d="M 110.0 197.5 L 920.0 197.5" fill="none" stroke="#1e2530" stroke-width="1"/>
-<text x="98.0" y="201.5" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2×</text>
+<path d="M 110.0 386.5 L 920.0 386.5" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="98.0" y="390.5" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0.5×</text>
+<path d="M 110.0 319.0 L 920.0 319.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="98.0" y="323.0" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1×</text>
+<path d="M 110.0 251.5 L 920.0 251.5" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="98.0" y="255.5" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.5×</text>
+<path d="M 110.0 184.0 L 920.0 184.0" fill="none" stroke="#1e2530" stroke-width="1"/>
+<text x="98.0" y="188.0" font-size="11.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2×</text>
 <path d="M 110.0 400.0 L 920.0 400.0" fill="none" stroke="#30363d" stroke-width="1.5"/>
 <path d="M 110.0 400.0 L 110.0 130.0" fill="none" stroke="#30363d" stroke-width="1.5"/>
-<circle cx="304.4" cy="320.7" r="7.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="316.4" y="324.7" font-size="11.5" fill="#e6edf3" text-anchor="start" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">VEMA-126</text>
-<text x="316.4" y="324.7" font-size="11.5" fill="#e6edf3" text-anchor="start" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">VEMA-126</text>
-<circle cx="621.5" cy="239.7" r="7.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="609.5" y="243.7" font-size="11.5" fill="#e6edf3" text-anchor="end" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-4</text>
-<text x="609.5" y="243.7" font-size="11.5" fill="#e6edf3" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-4</text>
-<circle cx="686.3" cy="246.4" r="7.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="698.3" y="250.4" font-size="11.5" fill="#e6edf3" text-anchor="start" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-2</text>
-<text x="698.3" y="250.4" font-size="11.5" fill="#e6edf3" text-anchor="start" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-2</text>
-<circle cx="269.7" cy="349.4" r="7.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="281.7" y="353.4" font-size="11.5" fill="#e6edf3" text-anchor="start" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">TEAM-062</text>
-<text x="281.7" y="353.4" font-size="11.5" fill="#e6edf3" text-anchor="start" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">TEAM-062</text>
-<circle cx="339.1" cy="367.9" r="7.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="351.1" y="371.9" font-size="11.5" fill="#e6edf3" text-anchor="start" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">TEAM-064</text>
-<text x="351.1" y="371.9" font-size="11.5" fill="#e6edf3" text-anchor="start" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">TEAM-064</text>
-<circle cx="760.3" cy="158.7" r="7.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
-<text x="772.3" y="162.7" font-size="11.5" fill="#e6edf3" text-anchor="start" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-5</text>
-<text x="772.3" y="162.7" font-size="11.5" fill="#e6edf3" text-anchor="start" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-5</text>
+<path d="M 110.0 319.0 L 920.0 319.0" fill="none" stroke="#f472b6" stroke-width="1.2"/>
+<text x="916.0" y="313.0" font-size="11" fill="#f472b6" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.0×</text>
+<path d="M 164.0 386.90500000000003 L 830.0 197.09499999999997" fill="none" stroke="#7d8590" stroke-width="1.4"/>
+<circle cx="740.0" cy="223.2" r="6.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<text x="740.0" y="242.2" font-size="11.5" fill="#e6edf3" text-anchor="middle" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-2</text>
+<circle cx="686.0" cy="218.3" r="6.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<text x="675.0" y="222.3" font-size="11.5" fill="#e6edf3" text-anchor="end" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-4</text>
+<circle cx="434.0" cy="282.7" r="6.5" fill="#58a6ff" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<text x="420.0" y="274.7" font-size="11.5" fill="#e6edf3" text-anchor="end" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">VEMA-126</text>
+<circle cx="794.0" cy="154.6" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<text x="783.0" y="158.6" font-size="11.5" fill="#e6edf3" text-anchor="end" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">OFJE-174-5</text>
+<circle cx="416.0" cy="306.6" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="470.0" cy="321.2" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="338.6" cy="312.4" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="545.6" cy="295.6" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="461.0" cy="279.4" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="347.6" cy="341.3" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="410.6" cy="291.1" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="412.4" cy="382.9" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<text x="401.4" y="386.9" font-size="11.5" fill="#e6edf3" text-anchor="end" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">TEAM-096</text>
+<circle cx="329.6" cy="334.8" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="470.0" cy="319.7" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="309.8" cy="358.7" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="219.8" cy="354.0" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="423.2" cy="355.6" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="545.6" cy="312.4" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="160.4" cy="371.5" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="183.8" cy="353.7" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="318.8" cy="326.4" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="311.6" cy="351.7" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="218.0" cy="356.0" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="450.2" cy="318.9" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="374.6" cy="359.9" r="6.5" fill="#2dd4bf" fill-opacity="0.9" stroke="#0d1117" stroke-width="1.5"/>
 <circle cx="117" cy="448" r="7" fill="#58a6ff"/>
 <text x="132" y="452" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">預設：LtxMinSize 9、同碼率</text>
 <circle cx="447" cy="448" r="7" fill="#2dd4bf"/>
 <text x="462" y="452" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">LtxMinSize 20、Bitrate 8</text>
-<text x="600" y="106" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">覆蓋率 73% 那一條：2.23×</text>
-<text x="600" y="122" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">大面積馬賽克 ＝ 最慢也最難修</text>
+<text x="640" y="106" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">最高：覆蓋率 73% → 2.22×</text>
+<text x="640" y="122" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">最低：覆蓋率 51.8% → 0.53×</text>
 </svg>
-<figcaption style="font-size:13.5px;color:#9aa7b4;margin-top:10px;line-height:1.65;text-align:left">圖 4：橫軸是馬賽克覆蓋率（還原幀 ÷ 總幀數），縱軸是耗時倍數。覆蓋率愈高、倍數愈大；LtxMinSize 20 主要省在低覆蓋率那端（約 1.0×），大區塊仍然要走 LTX。</figcaption>
+<figcaption style="font-size:13.5px;color:#9aa7b4;margin-top:10px;line-height:1.65;text-align:left">圖 4：橫軸是馬賽克覆蓋率（還原幀 ÷ 總幀數），縱軸是耗時倍數（25 條有覆蓋率紀錄）。覆蓋率愈高、倍數愈大；三條藍點是 12/18 的預設參數，其餘是 LtxMinSize 20、Bitrate 8。</figcaption>
 </figure>
 <!-- /FIGURE -->
 
-把七條片畫出來，結論很乾淨：
+把 25 條有覆蓋率紀錄的片畫出來，關係仍然清楚（線性擬合 r ≈ 0.86）：
 
-- 覆蓋率 52–55% → **0.99–1.27×**
-- 覆蓋率 67–70% → **1.71–1.75×**
-- 覆蓋率 73% → **2.23×**
+- 覆蓋率 38–47% → **0.61–0.94×**（中位 0.74×）
+- 覆蓋率 47–57% → **0.53–1.29×**（中位 0.99×）
+- 覆蓋率 57–63% → **1.05–1.17×**
+- 覆蓋率 67–73% → **1.71–2.22×**（三條都是 12/18 預設參數的片）
 
-粗估公式：`倍數 ≈ 1 + 5 ×（覆蓋率 − 0.5）` —— 覆蓋率 50% 約 1.0×、70% 約 2.0×。
-排程時直接用 **片長 × 1.5** 當中位估計，高覆蓋率的片抓到 2.3×；一晚 8 小時大約 2–3 條。
+粗估公式：`倍數 ≈ 1 + 4 ×（覆蓋率 − 0.5）` —— 覆蓋率 50% 約 1.0×、70% 約 1.8×。
+排程時直接用 **片長 × 1.2** 當中位估計（全期加權 1.02×、後期 19 條 0.87×），高覆蓋率的片抓到 2.2×；一晚 8 小時大約 3–4 條。
 
 三個實際調得動的旋鈕：
 
-1. <strong>`--ltx-min-size 20`</strong>：20% 以下的框退回 BasicVSR。低覆蓋率的片實測約省 30%（1.71× → 1.0×）；
-   但覆蓋率一高（73%）仍然慢（2.23×）—— 大塊本來就還是交給 LTX。代價是小面積的品質退成「還可以」。
+1. <strong>`--ltx-min-size 20`</strong>：20% 以下的框退回 BasicVSR。三條預設參數的片（覆蓋率 53–70%）是 1.27–1.75×；
+   之後 19 條（覆蓋率 38–59%）落在 0.53–1.29×，但覆蓋率一高（73%）仍然慢（2.22×）—— 大塊本來就還是交給 LTX。代價是小面積的品質退成「還可以」。
 2. <strong>`--bitrate 8`</strong>：來源只有 4 Mbps，預設輸出跟來源同碼率 → 剛生成的細節再被壓糊一次。
    拉高碼率檔案約 2×；不追求就保持 `--quality same`。
 3. <strong>`--ltx-strength 0.7–0.85`</strong>：大區塊會「發明」細節或變形時往下調，但太低會殘留塊狀。
