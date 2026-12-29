@@ -681,3 +681,61 @@ PCIe 很慢。所以 host 端先做完所有 I/O：多執行緒 `open／fstat／
 
 > <strong>圖表與封面</strong>：文中九張圖表全部是手繪內嵌 SVG（深色圖卡、每個標籤都是真的 `<text>`）；<br />
 > 帶中文標籤的圖交給 AI 生圖只會崩成方塊，所以圖表走 SVG。封面目前是一版幾何底圖（深藍到青綠的漸層，加一帶平行通路的小方塊），之後會換成正式版。
+
+## 附錄：實測提示詞（給 Omarchy／Linux 上的 AI agent）
+
+上面所有數字都是作者自報。我之後會轉去 Omarchy（Arch Linux 加 Hyprland）自己跑一次，所以在這裡先放一份<strong>給那台機器上的 AI agent 的提示詞</strong>——整段複製貼上就行。它會建置 gpucc、跑一輪基準，把報告寫進 OneDrive 或 Google Drive，回來在 Windows 讀。
+
+```text
+角色：你是一台 Linux（Arch／Omarchy）機器上的 coding agent。任務是把 gpucc（用 CUDA 寫的 C 編譯器）建起來、跑一輪可重現的基準，把結果寫成檔案。不要改任何既有文章、不要 push 到 GitHub、不要動系統設定。
+
+一、先回報環境（只讀，永遠先做這一步）
+  - nvidia-smi：型號、VRAM、driver 版本
+  - nvcc --version（沒有就記「未安裝」）、gcc --version、clang --version、uname -a
+  - lscpu | grep -E 'Model name|^CPU\(s\)'
+  - df -h . 與 free -g（Linux 核心測試要留約 1 GB 以上的暫存）
+  - 判斷：VRAM 小於 24 GB、或根本不是 NVIDIA 卡 → 註明「大型測試預期跑不動」，小測試照做，不要硬裝驅動
+
+二、安裝相依（只用發行版套件）
+  - 只有缺 CUDA Toolkit 才裝：先 pacman -Ss cuda 查套件名，通常 sudo pacman -S --needed cuda cuda-tools base-devel git python
+  - 裝完 nvcc --version 必須能跑，否則停下來回報
+
+三、取得與建置
+  - git clone https://github.com/kklemon/gpucc && cd gpucc
+  - 先 cat Makefile 看它怎麼偵測 sm 版本（README 說是用 nvidia-smi 自動偵測）
+  - make -j$(nproc)，記總 wall time；編譯警告與錯誤原文要留著
+  - make test（C99／kernel features／inline-asm torture suite），記通過與失敗數
+  - ./build/gpucc --help，並確認 gpucc-client 也編出來了
+
+四、基準（每一項跑 3 次，記全部 3 個數字與中位數，一律記 wall clock）
+  1. 冷啟動：完全不預熱，直接 ./build/gpucc 跑單一 .c 檔
+  2. 熱啟動：先起 daemon（見 docs/daemon.md），再用 ./build/gpucc-client 跑同一個檔
+  3. 逐階段：./build/gpucc --profile，整張表貼進報告
+  4. 專案：bash scripts/fetch_benchmarks.sh（先抓 SQLite／zlib 等小專案）；FFmpeg 與 Linux 核心另外抓（--all），先讀 scripts/bench.py 確認它會做什麼，再決定要不要跑全套
+  5. Linux 6.12.6 SMP（1,648 檔）跑得動就記檔案數、LOC、wall time；跑不動寫「未測」加原因
+  6. 產物品質：scripts/bench_runtime.py 跑得動就記執行期時間與 .text 大小，跟 gcc -O0／-O2 並排
+  7. 有時間才做：QEMU 開機測試（docs/linux-kernel.md）；沒有 /dev/kvm 就標「未測」
+
+五、輸出（唯一硬要求：要寫成檔案，不能只留在對話裡）
+  - 先找雲端路徑：ls -d ~/OneDrive ~/GoogleDrive ~/Google\ Drive ~/gdrive 2>/dev/null；有 rclone 就 rclone listremotes
+  - 建目錄 <雲端根>/gpucc-bench/
+  - 寫一份 Markdown：<雲端根>/gpucc-bench/YYYY-MM-DD-<hostname>.md，至少要有
+      * 機器規格表（GPU／VRAM／driver／CUDA／CPU／kernel／gcc）
+      * 建置結果：成功或失敗、wall time、make test 通過數
+      * 每個基準的 3 次數據與中位數、冷啟動對熱啟動
+      * 逐階段的 profile 表
+      * 與作者 docs/benchmarks.md 的對照：哪一項差多少、你判斷的原因
+      * 每一個錯誤的原文（前後 5 行）與你怎麼繞過去
+  - 原始輸出另存 <雲端根>/gpucc-bench/logs/*.txt
+  - 最後印出報告的絕對路徑與 sha256sum
+
+六、不要做
+  - 不要用 sudo 安裝跟編譯 gpucc 無關的東西；不要改核心參數、不要停系統服務
+  - 不要 push 到 GitHub、不要開公網 port、不要刪別人的檔案
+  - 做不到的項目一律寫「未測 + 原因」，不要拿估算值冒充實測
+  - 沒有 NVIDIA GPU 就只回報環境然後停手
+```
+
+> <strong>回來之後</strong>：OneDrive 在 Windows 的路徑是 `C:\Users\princ\OneDrive\gpucc-bench\`（這台沒有 rclone，所以優先走 OneDrive 的掛載點）；<br />
+> Google Drive 就讀 `~/gdrive` 對應的本機掛載。報告進來後會另開一節把實測數字與作者文件的對照補上，<br />
+> 屆時本文開頭那句「不是我在這台機器跑出來的」也要一起改。
