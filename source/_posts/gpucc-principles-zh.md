@@ -15,10 +15,11 @@ index_img: /img/covers/gpucc-principles-zh.png
 banner_img: /img/covers/gpucc-principles-zh.png
 ---
 
+
 > 一句話：<strong>gpucc 不是把 GCC 搬上 GPU，而是把編譯裡「必須一個接一個」的部分，改寫成「可以同時做一萬件」。</strong><br />
 > 作者 Kristian Klemon 用 CUDA 寫了一個 C99／GNU-C 編譯器，在 GitHub 以 MIT 釋出；RTX 3090 編完 1,648 個檔案的 Linux 6.12.6 SMP 核心只要 0.56 秒，對比 31 vCPU 的 AMD EPYC 7H12 跑 GCC 的 27.60 秒，是 49 倍。<br />
 > 這篇拆的是<strong>原理</strong>：GPU 明明最不擅長分支與指標追逐，為什麼還能贏、贏在哪、又打了幾折。<br />
-> 所有數字來自作者 repo 的 docs，不是我在這台機器跑出來的（本機還沒有 Linux 環境）。
+> 前半所有數字來自作者 repo 的 docs；<strong>2026-12-30 已在 WSL2 的 Ubuntu 24.04 加 RTX 4090 上自行建置並重測</strong>，實測與對照見 §13。
 
 ## 這篇在回答什麼
 
@@ -676,15 +677,101 @@ PCIe 很慢。所以 host 端先做完所有 I/O：多執行緒 `open／fstat／
 | 核心開機 | [docs/linux-kernel.md](https://github.com/kklemon/gpucc/blob/master/docs/linux-kernel.md) | QEMU 開機與核心 ABI 細節 |
 
 > <strong>查證說明</strong>：2026-12-29 直接讀 repo 的 README 與 docs，數字逐條對照原表格；<br />
-> 我沒有在本機重跑（repo 要求 Linux x86_64 host 加 CUDA Toolkit，本機是 Windows，而且沒有 WSL）。<br />
-> 這些是作者自報的數據，重現前請自行打折。
+> 2026-12-30 已在 WSL2 Ubuntu 24.04 ＋ RTX 4090 上自行建置並重跑基準（commit 15c7fcf），實測見 §13。<br />
+> 作者自報的數字已在 §13 重現：`.text` 差 <0.5%、熱啟動更快、冷啟動多 0.3 秒（WSL2 的 CUDA context）。
 
 > <strong>圖表與封面</strong>：文中九張圖表全部是手繪內嵌 SVG（深色圖卡、每個標籤都是真的 `<text>`）；<br />
 > 帶中文標籤的圖交給 AI 生圖只會崩成方塊，所以圖表走 SVG。封面目前是一版幾何底圖（深藍到青綠的漸層，加一帶平行通路的小方塊），之後會換成正式版。
 
+## 13. 本機重跑（2026-12-30，RTX 4090 ＋ WSL2 Ubuntu 24.04）
+
+上面 §1–§12 的數字全部來自作者 repo 的 docs。2026-12-30 我在自己的機器上把 gpucc 建起來、重跑了一輪，環境同作者唔同：<strong>Windows 11 之上的 WSL2（Ubuntu 24.04.5）</strong>，唔係裸機 Linux。
+
+| 項目 | 值 |
+|---|---|
+| GPU | RTX 4090，24,564 MiB，sm_89（compute_cap 8.9）|
+| Driver | KMD 621.47／NVIDIA-SMI 620.85.01 |
+| CUDA Toolkit | 12.9.86（nvcc `release 12.9, V12.9.86`；NVIDIA wsl-ubuntu repo，冇裝任何 Linux 驅動）|
+| gcc／clang | 13.3.0／18.1.3 |
+| CPU | i7-13700K，24 邏輯核 |
+| Kernel／OS | 6.18.58.1-microsoft-standard-WSL2／Ubuntu 24.04.5 LTS |
+| RAM | 31 GiB |
+| gpucc commit | 15c7fcf（2026-12-27，initial commit）|
+
+`make -j24`：<strong>250.80 秒、rc=0、零警告</strong>；時間幾乎全在 `ptxas -O2/-O3`（`arch_abc.cu`、`arch_d.cu` 兩個 kernel，各 100% CPU 跑兩三分鐘）。`make test`：<strong>rc=0、2.54 秒</strong>——C99 torture <strong>39 通過 0 失敗</strong>、kernel features ALL PASSED、inline-asm ALL PASSED。`gpucc-client` 有編出（17,608 B），`--help` 正常，`return 42` 煙霧測試 exit=42。
+
+撞到一個坑：Makefile 靠 `nvidia-smi` 偵測 sm 版本，但 WSL 的 `nvidia-smi` 在 `/usr/lib/wsl/lib`，非 login shell 的 PATH 冇佢 → 會靜靜退化成 `-arch=sm_75`。加返 PATH 才偵測到 `sm_89`，重建。
+
+<strong>冷啟動 vs 熱啟動</strong>（wall clock，每項 3 跑；`--arch=D --profile`，batch size 跟作者 `scripts/bench.py`）：
+
+| 目標 | 檔案 | 冷（3 跑，秒） | 冷中位數 | 熱（3 跑，秒） | 熱中位數 | 作者冷 | 作者熱 |
+|---|---:|---|---:|---|---:|---:|---:|
+| c99_torture | 1 | 0.6413／0.5123／0.5231 | <strong>0.5231</strong> | 0.0118／0.0117／0.0112 | <strong>0.0117</strong> | 0.150 | 0.0159 |
+| zlib | 15 | 0.5343／0.5664／0.5615 | 0.5615 | 0.0152／0.0139／0.0154 | 0.0152 | 0.159 | 0.0210 |
+| Lua | 33 | 0.6654／0.6215／0.5764 | 0.6215 | 0.0213／0.0216／0.0223 | 0.0216 | 0.171 | 0.0295 |
+| zstd | 32 | 0.6841／0.6546／0.7066 | 0.6841 | 0.0248／0.0258／0.0260 | 0.0258 | 0.198 | 0.0344 |
+| mbedTLS | 96 | 1.0190／0.8760／0.9317 | 0.9317 | 0.0417／0.0425／0.0467 | 0.0425 | 0.319 | 0.0487 |
+| SQLite | 2 | 0.7468／0.7311／0.7569 | 0.7468 | 0.0608／0.0552／0.0543 | 0.0552 | 0.212 | 0.0628 |
+
+兩句結論：
+
+1. <strong>熱啟動全部比作者快 12–28%</strong>（4090 對 3090）；SQLite 的 `GPU_Total` 是 57.94 ms，同作者表上的 57.8 ms 差 0.14 ms（0.2%）。
+2. <strong>冷啟動全部慢 ~3.5×</strong>，而且是<strong>加性常數</strong>：冷 wall 減 gpucc 自報的 `Wall_Total`（c99：0.6413 − 0.2777；SQLite：0.7468 − 0.4354）都是 <strong>0.31–0.36 秒</strong>，同檔數無關。即係 WSL2 每個新 CUDA process 的 driver／context 初始化——裸機 Linux 冇這一筆。
+
+<!--SEC13-A-->
+
+<strong>逐階段（`--profile`）</strong>，單檔 c99_torture.c、Arch D（原文照貼）：
+
+```
+[gpucc profile] Arch=D TUs=1 Waves=1 Funcs=17 Tokens=12754 PP=0.07MB Code=13.6KB
+  HostVFS+H2D=0.28ms | PP=44.65ms | DFA=0.02ms | Tok=1.01ms | Idx=0.50ms | Decl=2.24ms | Sort=1.05ms | ParseIR=3.75ms | OptRA=0.23ms | Lower=0.38ms | ELF=0.27ms | D2H=0.07ms | Disk=0.08ms
+  GPU_Total=54.11ms | Wall_Total=277.69ms
+```
+
+```
+[gpucc profile] Arch=D TUs=1 Waves=1 Funcs=17 Tokens=12754 PP=0.07MB Code=13.6KB [Daemon]
+  HostVFS+H2D=0.18ms | PP=2.94ms | DFA=0.02ms | Tok=0.09ms | Idx=0.09ms | Decl=2.07ms | Sort=0.73ms | ParseIR=3.11ms | OptRA=0.23ms | Lower=0.53ms | ELF=0.06ms | D2H=0.05ms | Disk=0.06ms
+  GPU_Total=9.88ms | Wall_Total=11.17ms
+```
+
+SQLite 熱版：`GPU_Total=57.94ms | Wall_Total=60.09ms`（PP 13.88 ms、Decl+Sort 17.03 ms、ParseIR 15.75 ms）——同 §9 的表同一個形狀，前處理與宣告分析仍然佔大頭。
+
+<strong>產物品質（`python3 scripts/bench_runtime.py` 原封不動跑得通）</strong>：
+
+| Workload | gpucc `.text` | gcc -O0 | gcc -O2 | gpucc 執行 | gcc -O0 | gcc -O2 |
+|---|---:|---:|---:|---:|---:|---:|
+| zlib（4 MB） | 140.4 KB | 123.4 KB | 79.6 KB | 0.0422 s | 0.0454 s | 0.0159 s |
+| Lua（fib 32） | 497.3 KB | 310.4 KB | 230.3 KB | 0.4008 s | 0.1432 s | 0.0760 s |
+| zstd（4 MB） | 791.5 KB | 1600.6 KB | 640.6 KB | 0.0223 s | 0.0102 s | 0.0047 s |
+| mbedTLS（SHA-256） | 1329.9 KB | 807.3 KB | 621.8 KB | 0.3072 s | 0.0715 s | 0.0419 s |
+| SQLite（10K rows） | 2410.0 KB | 1405.8 KB | 1215.6 KB | 0.0443 s | 0.0270 s | 0.0112 s |
+
+跟作者 §3 的表逐項比：`.text` 大小<strong>差 <0.5%</strong>（例如 SQLite 2,410.0 KB 對 2,411 KB、zstd 791.5 KB 對 792 KB），說明「zstd 的 `.text` 比 gcc -O0 細一半」與「gpucc 對 gcc -O2 慢 2–7×」都重現到。執行時間我快 2–3×（單核：i7-13700K 對 EPYC 7H12），同 GPU 無關。
+
+<strong>FFmpeg 7.1</strong>：作者用的 1,891 檔清單不在 repo（佢在 `/tmp/flist_ffmpeg_full.txt`）。我自己由原始碼數 6 個 lib 的 `.c`＝2,987 檔；剔除非 x86 架構 → 2,668；再剔除 `/x86/`（對應作者 configure 的 `--disable-x86asm`）→ <strong>2,527 檔</strong>。
+
+| | 3 跑（秒） | 中位數 |
+|---|---:|---:|
+| 冷 | 2.1746／1.9451／1.8316 | <strong>1.9451</strong> |
+| 熱 | 1.3048／1.2572／1.2813 | <strong>1.2813</strong> |
+
+profile：`TUs=2527 Waves=2 Funcs=40188 Tokens=26866498 PP=121.36MB`，峰值 VRAM <strong>23.7／24.5 GB</strong>。作者係 1,891 檔、PP 93 MB、Waves=1——所以呢兩個數唔可以直接比（檔多 1.34×、多一個 wave、VRAM 貼頂）。
+
+<strong>未測</strong>（有原因，冇用估算）：
+
+- <strong>Linux 6.12.6（UP 695／SMP 1,648）</strong>：`fetch_benchmarks.sh --all` 在 `make ARCH=x86_64 defconfig` 就停在 `/bin/sh: 1: flex: not found`；而且作者的 expanded kernel config 同 1,648 檔清單不在 repo（`bench.py` 硬讀 `/tmp/linux_boot_ext_cfiles.txt`）。
+- <strong>QEMU 開機</strong>：要上面嗰批核心物件，加作者的 `/tmp/swap_and_boot*.py`（不在 repo）。
+
+<strong>兩個對想重現的人有影響的發現</strong>：
+
+1. `python3 scripts/bench.py` <strong>原封不動跑唔到</strong>：一 import 就 `FileNotFoundError: /tmp/ff_util_sws.txt`（有 4 個 `/tmp` 檔不在 repo）。要麼自己補呢 4 個清單檔，要麼自己寫 harness（我重用佢的 `PROJECTS` 清單與 flags）。
+2. 上面 §8 的編譯時間對比，作者係裸機 Linux；WSL2 下冷啟動固定多 0.3 秒——<strong>只比熱啟動才公平</strong>。
+
+<strong>完整報告</strong>：`C:\Users\princ\OneDrive\gpucc-bench\2026-12-30-MIKE.md`（26,385 bytes，sha256 `c381b20a33804c10272300f31c1f4ccb4e60ecdf1c9569d85b4114f161052192`），11 個錯誤原文與繞過方法、21 個原始 log 在同目錄 `gpucc-bench\logs\`。
+
 ## 附錄：實測提示詞（給 Omarchy／Linux 上的 AI agent）
 
-上面所有數字都是作者自報。我之後會轉去 Omarchy（Arch Linux 加 Hyprland）自己跑一次，所以在這裡先放一份<strong>給那台機器上的 AI agent 的提示詞</strong>——整段複製貼上就行。它會建置 gpucc、跑一輪基準，把報告寫進 OneDrive 或 Google Drive，回來在 Windows 讀。
+§1–§12 的數字都是作者自報。這份提示詞原本是為 Omarchy（Arch Linux 加 Hyprland）寫的；<strong>2026-12-30 實際執行係 WSL2 的 Ubuntu 24.04（RTX 4090）</strong>——包管理 pacman 換成 apt、CUDA 改由 NVIDIA 的 wsl-ubuntu repo 安裝（避免拉到 Linux 驅動），其餘照跑，結果見 §13。它會建置 gpucc、跑一輪基準，把報告寫進 OneDrive 或 Google Drive，然後在 Windows 讀。
 
 ```text
 角色：你是一台 Linux（Arch／Omarchy）機器上的 coding agent。任務是把 gpucc（用 CUDA 寫的 C 編譯器）建起來、跑一輪可重現的基準，把結果寫成檔案。不要改任何既有文章、不要 push 到 GitHub、不要動系統設定。
@@ -736,6 +823,5 @@ PCIe 很慢。所以 host 端先做完所有 I/O：多執行緒 `open／fstat／
   - 沒有 NVIDIA GPU 就只回報環境然後停手
 ```
 
-> <strong>回來之後</strong>：OneDrive 在 Windows 的路徑是 `C:\Users\princ\OneDrive\gpucc-bench\`（這台沒有 rclone，所以優先走 OneDrive 的掛載點）；<br />
-> Google Drive 就讀 `~/gdrive` 對應的本機掛載。報告進來後會另開一節把實測數字與作者文件的對照補上，<br />
-> 屆時本文開頭那句「不是我在這台機器跑出來的」也要一起改。
+> <strong>回來之後</strong>：報告已收到，在 `C:\Users\princ\OneDrive\gpucc-bench\2026-12-30-MIKE.md`（原始 log 在同目錄 `logs\`）；<br />
+> 實測數字與對照已補在 §13，開頭那句「不是我在這台機器跑出來的」也已改。
