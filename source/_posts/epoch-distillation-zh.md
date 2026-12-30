@@ -17,6 +17,7 @@ index_img: /img/covers/epoch-distillation-zh.png
 banner_img: /img/covers/epoch-distillation-zh.png
 ---
 
+
 > 一句話：<strong>如果一個模型偷偷用別家的輸出來訓練，它的「文風」會留下指紋；Epoch AI 用 131 個模型、四種題材量了這道指紋——但它只敢說「相似」，不敢說「蒸餾」。</strong><br />
 > 2026 年 12 月 18 日，Epoch AI 發表《Evidence of distillation in AI models' outputs》：替 131 個模型各訓練一個小小的「類比語言模型」，再交叉比對誰寫得像誰。<br />
 > 結論分兩層：OpenAI、Anthropic、Google DeepMind 與 ByteDance 的模型<strong>通常最像自家前代</strong>；Kimi K3 與 GLM-5.3 <strong>最像 Anthropic 的 Claude Fable 5</strong>。<br />
@@ -392,5 +393,5 @@ Mistral Large 4（2026 年 10 月）與自家 Medium 3.5（2026 年 4 月）及�
 > 三項細節屬二手整理、我未在 Epoch 主文核到：每個題材的題數（20／20／20／10）、ALM 的參數量（共用核心 3–11M、每個模型約 1M）、方向判定的 30 天門檻。<br />
 > 圖 3、圖 4 是定性繪製（只有被點名的關係才上色），不是相似度數值重算；要數值請用 explorer。<br />
 
-> <strong>封面與圖表</strong>：封面是本機 PIL 畫的幾何底圖（深藍→青綠、無文字），ComfyUI 沒開，先這樣，之後要換再換。<br />
+> <strong>封面與圖表</strong>：封面已換成 Qwen-Image 2.1 的無文字意境圖（seed 7302：兩條指紋波紋在放大鏡下交疊）。<br />
 > 五張圖表都是手繪內嵌 SVG——含中文標籤的圖表交給 AI 生圖只會爛成方塊。
