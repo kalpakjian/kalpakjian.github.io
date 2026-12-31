@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="這篇沒有回答的四件事｜限制不是免責聲明，它決定這個結果能推到多遠" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="438.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">這篇沒有回答的四件事</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">限制不是免責聲明，它決定這個結果能推到多遠</text>
+<rect x="48" y="120" width="398" height="124" rx="12" fill="#1c2230" stroke="#f472b666" stroke-width="1.5"/>
+<circle cx="72" cy="146" r="13" fill="#f472b6" opacity="0.92"/>
+<text x="72" y="150.94" font-size="13" fill="#08141a" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1</text>
+<text x="94" y="151" font-size="14.5" fill="#f472b6" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">不是形式化驗證</text>
+<text x="68" y="186" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">差異測試只證明「測過的輸入」輸出相同</text>
+<text x="68" y="210" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">換一個 shape 就要重新推輸入或抓 dispatch</text>
+<text x="68" y="234" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">論文原話：empirical, not formal verification</text>
+<rect x="454" y="120" width="398" height="124" rx="12" fill="#1c2230" stroke="#58a6ff66" stroke-width="1.5"/>
+<circle cx="478" cy="146" r="13" fill="#58a6ff" opacity="0.92"/>
+<text x="478" y="150.94" font-size="13" fill="#08141a" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2</text>
+<text x="500" y="151" font-size="14.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">綁在 CDNA 上</text>
+<text x="474" y="186" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">還原與 metadata 重建照 CDNA 校準</text>
+<text x="474" y="210" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MI308X、MI300X 都是 CDNA3</text>
+<text x="474" y="234" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">換架構要重新校準</text>
+<rect x="48" y="258" width="398" height="124" rx="12" fill="#1c2230" stroke="#fbbf2466" stroke-width="1.5"/>
+<circle cx="72" cy="284" r="13" fill="#fbbf24" opacity="0.92"/>
+<text x="72" y="288.94" font-size="13" fill="#08141a" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">3</text>
+<text x="94" y="289" font-size="14.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">增益看剩餘空間</text>
+<text x="68" y="324" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">編譯器已調得很緊的 kernel 沒什麼可撿</text>
+<text x="68" y="348" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">生產核心有三個只快 0.7%–4.9%</text>
+<rect x="454" y="258" width="398" height="124" rx="12" fill="#1c2230" stroke="#c084fc66" stroke-width="1.5"/>
+<circle cx="478" cy="284" r="13" fill="#c084fc" opacity="0.92"/>
+<text x="478" y="288.94" font-size="13" fill="#08141a" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">4</text>
+<text x="500" y="289" font-size="14.5" fill="#c084fc" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">沒有跟 NVIDIA 比</text>
+<text x="474" y="324" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">整篇沒有任何跨廠比較</text>
+<text x="474" y="348" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">不能推論「AMD 追上 CUDA 生態」</text>
+<text x="48" y="420" font-size="13.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">這四件事，決定它離「產線工具」還差多遠。</text>
+</svg>

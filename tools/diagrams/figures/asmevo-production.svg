@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="8 個生產核心全部變快——但三個只快了一點｜MI300X；1.00× 是未改動的生產二進位" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="498.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">8 個生產核心全部變快——但三個只快了一點</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MI300X；1.00× 是未改動的生產二進位</text>
+<path d="M 250 112 L 250 462" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="250" y="104" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.00×（原二進位）</text>
+<text x="48" y="122" font-size="13" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">AITer（4 個 code object）</text>
+<text x="886" y="122" font-size="12.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">家族幾何平均 1.09×</text>
+<text x="48" y="304" font-size="13" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">Triton JIT（vLLM / SGLang，4 個 HSACO）</text>
+<text x="886" y="304" font-size="12.5" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">家族幾何平均 1.18×</text>
+<text x="48" y="149" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">fmoe_fp8_blockscale</text>
+<rect x="250" y="132" width="465.00000000000006" height="24" rx="5" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="725.0" y="149" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.310×</text>
+<text x="48" y="189" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">fmha_hd128_fp8_causal</text>
+<rect x="250" y="172" width="10.499999999999844" height="24" rx="5" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="270.49999999999983" y="189" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.007×</text>
+<text x="48" y="229" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">fmha_hd192x128</text>
+<rect x="250" y="212" width="37.499999999999865" height="24" rx="5" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="297.4999999999999" y="229" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.025×</text>
+<text x="48" y="269" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">fmha_bwd_hd128</text>
+<rect x="250" y="252" width="73.4999999999999" height="24" rx="5" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="333.4999999999999" y="269" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.049×</text>
+<text x="48" y="331" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">gemm_a8w8_blockscale</text>
+<rect x="250" y="314" width="351.0" height="24" rx="5" fill="#1c2230" stroke="#58a6ff77" stroke-width="1.5"/>
+<text x="611.0" y="331" font-size="12.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.234×</text>
+<text x="48" y="371" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">sglang_fused_moe</text>
+<rect x="250" y="354" width="37.499999999999865" height="24" rx="5" fill="#1c2230" stroke="#58a6ff77" stroke-width="1.5"/>
+<text x="297.4999999999999" y="371" font-size="12.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.025×</text>
+<text x="48" y="411" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">fused_moe_kernel</text>
+<rect x="250" y="394" width="514.5" height="24" rx="5" fill="#1c2230" stroke="#58a6ff77" stroke-width="1.5"/>
+<text x="774.5" y="411" font-size="12.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.343×</text>
+<text x="48" y="451" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">awq_gemm_kernel</text>
+<rect x="250" y="434" width="199.5" height="24" rx="5" fill="#1c2230" stroke="#58a6ff77" stroke-width="1.5"/>
+<text x="459.5" y="451" font-size="12.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.133×</text>
+<text x="48" y="486" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">資料來源：論文 Table 3（名稱已縮短）。1.007、1.025、1.025 三個核心的增益落在門檻邊緣。</text>
+</svg>

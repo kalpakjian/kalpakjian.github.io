@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 474" role="img" aria-label="KernelBench：30 個核心，29 個變快｜MI308X；實心長條是幾何平均，虛線框是該組最大值" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="472.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">KernelBench：30 個核心，29 個變快</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">MI308X；實心長條是幾何平均，虛線框是該組最大值</text>
+<circle cx="55" cy="114" r="7" fill="#2dd4bf"/>
+<text x="70" y="118" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">幾何平均</text>
+<circle cx="285" cy="114" r="7" fill="#fbbf24"/>
+<text x="300" y="118" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">該組最大值</text>
+<path d="M 200 124 L 200 300" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<path d="M 400 124 L 400 300" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6"/>
+<path d="M 600 124 L 600 300" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6"/>
+<path d="M 800 124 L 800 300" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="48" y="155" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">Level 1</text>
+<text x="48" y="177" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">15／15 個改善</text>
+<rect x="200" y="140" width="112.00000000000001" height="22" rx="6" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="322.0" y="156" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.56×</text>
+<rect x="200" y="166" width="576.0" height="22" rx="6" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="786.0" y="182" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">3.88×</text>
+<text x="48" y="209" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">Level 2</text>
+<text x="48" y="231" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">14／15 個改善</text>
+<rect x="200" y="194" width="33.999999999999986" height="22" rx="6" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="244.0" y="210" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.17×</text>
+<rect x="200" y="220" width="309.99999999999994" height="22" rx="6" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="520.0" y="236" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2.55×</text>
+<text x="48" y="263" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">合計 30 個</text>
+<text x="48" y="285" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">29／30 個改善</text>
+<rect x="200" y="248" width="70.00000000000001" height="22" rx="6" fill="#1c2230" stroke="#2dd4bf77" stroke-width="1.5"/>
+<text x="280.0" y="264" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1.35×</text>
+<rect x="200" y="274" width="576.0" height="22" rx="6" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="786.0" y="290" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">3.88×</text>
+<path d="M 196 308 L 826 308" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="200.0" y="328" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1×</text>
+<text x="400.0" y="328" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">2×</text>
+<text x="600.0" y="328" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">3×</text>
+<text x="800.0" y="328" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">4×</text>
+<text x="48" y="348" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">軸為倍率：1.00× = 未改動的原二進位</text>
+<rect x="48" y="366" width="838" height="84" rx="12" fill="#161b22" stroke="#fbbf2444" stroke-width="1.5"/>
+<text x="72" y="396" font-size="14.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">基準不是 PyTorch</text>
+<text x="72" y="422" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">這 30 個 HIP 版本已由 GEAK 式代理 ＋ GPT-5.0 精煉五輪、且全部快於 PyTorch：1.35 倍是加在已經最佳化的二進位上。</text>
+</svg>

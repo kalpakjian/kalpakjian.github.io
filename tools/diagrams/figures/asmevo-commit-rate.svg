@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="137.8 個想法，7.0 個過關｜平均每個核心；論文自己公布：只有 5.1% 的候選能成為通過驗證的提交" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="498.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">137.8 個想法，7.0 個過關</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">平均每個核心；論文自己公布：只有 5.1% 的候選能成為通過驗證的提交</text>
+<circle cx="55" cy="108" r="7" fill="#2dd4bf"/>
+<text x="70" y="112" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">候選改寫（送進閘門）</text>
+<circle cx="325" cy="108" r="7" fill="#3fb950"/>
+<text x="340" y="112" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">通過驗證的提交</text>
+<text x="48" y="146" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">全部 30 個核心</text>
+<rect x="200" y="132" width="458.1585677749361" height="26" rx="6" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<rect x="200" y="166" width="23.273657289002557" height="26" rx="6" fill="#1c2230" stroke="#3fb95088" stroke-width="1.5"/>
+<text x="886" y="149" font-size="13" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">137.8 次嘗試</text>
+<text x="886" y="183" font-size="13" fill="#3fb950" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">7.0 次提交 = 5.1%</text>
+<text x="48" y="246" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">KernelBench L1</text>
+<rect x="200" y="232" width="396.64961636828644" height="26" rx="6" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<rect x="200" y="266" width="23.938618925831204" height="26" rx="6" fill="#1c2230" stroke="#3fb95088" stroke-width="1.5"/>
+<text x="886" y="249" font-size="13" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">119.3 次嘗試</text>
+<text x="886" y="283" font-size="13" fill="#3fb950" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">7.2 次提交 = 6.0%</text>
+<text x="48" y="346" font-size="13.5" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">KernelBench L2</text>
+<rect x="200" y="332" width="520.0" height="26" rx="6" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<rect x="200" y="366" width="22.60869565217391" height="26" rx="6" fill="#1c2230" stroke="#3fb95088" stroke-width="1.5"/>
+<text x="886" y="349" font-size="13" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">156.4 次嘗試</text>
+<text x="886" y="383" font-size="13" fill="#3fb950" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">6.8 次提交 = 4.3%</text>
+<rect x="48" y="412" width="838" height="68" rx="12" fill="#161b22" stroke="#fbbf2444" stroke-width="1.5"/>
+<text x="72" y="442" font-size="14.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">5.1% 的意思：大約 20 個想法裡，19 個會被丟掉。</text>
+<text x="72" y="468" font-size="12.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">丟掉的不是白費——它們變成結構化回饋與記憶；但這確實是算力換來的。</text>
+</svg>

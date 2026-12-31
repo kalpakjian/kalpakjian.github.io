@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="編譯完之後，還剩什麼可以改｜前面四格是傳統工具的地盤；AsmEvo 只站得住「二進位 K0」這一格" style="width:100%;height:auto;display:block">
+<defs><marker id="m7d8590" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8590"/></marker></defs>
+<rect x="0.75" y="0.75" width="898.5" height="468.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">編譯完之後，還剩什麼可以改</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">前面四格是傳統工具的地盤；AsmEvo 只站得住「二進位 K0」這一格</text>
+<rect x="48" y="132" width="150" height="84" rx="10" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="123.0" y="172.0" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">你的想法</text>
+<text x="123.0" y="194.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">Python / PyTorch</text>
+<rect x="220" y="132" width="150" height="84" rx="10" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="295.0" y="172.0" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">原始碼</text>
+<text x="295.0" y="194.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">Triton / HIP / CUDA</text>
+<rect x="392" y="132" width="150" height="84" rx="10" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="467.0" y="172.0" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">編譯器</text>
+<text x="467.0" y="194.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">lowering 與排程</text>
+<rect x="564" y="132" width="150" height="84" rx="10" fill="#161b22" stroke="#2dd4bf66" stroke-width="1.5"/>
+<text x="639.0" y="172.0" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">二進位 K0</text>
+<text x="639.0" y="194.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">AMDGPU code object</text>
+<rect x="736" y="132" width="150" height="84" rx="10" fill="#161b22" stroke="#7d859066" stroke-width="1.5"/>
+<text x="811.0" y="172.0" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">GPU 執行</text>
+<text x="811.0" y="194.0" font-size="11.5" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">只認這個檔</text>
+<path d="M 200 174 L 218 174" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m7d8590)"/>
+<path d="M 372 174 L 390 174" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m7d8590)"/>
+<path d="M 544 174 L 562 174" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m7d8590)"/>
+<path d="M 716 174 L 734 174" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m7d8590)"/>
+<path d="M 553 118 L 553 232" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="553" y="108" font-size="12" fill="#f472b6" font-weight="700" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">原始碼在這裡斷掉</text>
+<rect x="48" y="262" width="398" height="150" rx="12" fill="#1c2230" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="68" y="296" font-size="15.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">有原始碼的世界</text>
+<text x="68" y="328" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">LLM 直接重寫 kernel</text>
+<text x="68" y="354" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">autotuner 掃參數</text>
+<text x="68" y="380" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">前提：原始碼 ＋ 參考實作</text>
+<text x="68" y="406" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">改完要重新編譯整個專案</text>
+<rect x="454" y="262" width="398" height="150" rx="12" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<text x="474" y="296" font-size="15.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">AsmEvo 的世界</text>
+<text x="474" y="328" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">手上只有已編譯的 K0</text>
+<text x="474" y="354" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">反推組語 → 改 → 重組回二進位</text>
+<text x="474" y="380" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">K0 自己就是行為基準</text>
+<text x="474" y="406" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">不碰原始碼，也不重建專案</text>
+<text x="48" y="442" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">傳統工具假設你有原始碼；AsmEvo 假設你只有一個檔——而且它能證明自己沒改壞。</text>
+</svg>
