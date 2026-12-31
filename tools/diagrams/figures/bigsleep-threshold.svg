@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="大睡定理的答案是一個「大小」，不是一個日期｜同樣 12 個月的專案，三個團隊的門檻差了 3 倍以上" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="438.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">大睡定理的答案是一個「大小」，不是一個日期</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">同樣 12 個月的專案，三個團隊的門檻差了 3 倍以上</text>
+<path d="M 514.0 130 L 514.0 372" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="524.0" y="124" font-size="12.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">12 個月的專案</text>
+<text x="238" y="166" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">機器人新創</text>
+<text x="238" y="186" font-size="11" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ=1、κ=0　自己訓 robot policy</text>
+<rect x="250" y="148" width="158.4" height="44" rx="8" fill="#fbbf2422" stroke="#fbbf2488" stroke-width="1.5"/>
+<text x="264" y="175" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">7.2 個月</text>
+<text x="420.4" y="175" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">先睡</text>
+<text x="238" y="246" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">博士生</text>
+<text x="238" y="266" font-size="11" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ=0、κ=1　大型計畫搬到新語言</text>
+<rect x="250" y="228" width="125.4" height="44" rx="8" fill="#2dd4bf22" stroke="#2dd4bf88" stroke-width="1.5"/>
+<text x="264" y="255" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">5.7 個月</text>
+<text x="387.4" y="255" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">先做研究、再等</text>
+<text x="238" y="326" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">軟體公司</text>
+<text x="238" y="346" font-size="11" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ=0.25、κ=0　vendor 模型上的 agent</text>
+<rect x="250" y="308" width="506.0" height="44" rx="8" fill="#3fb95022" stroke="#3fb95088" stroke-width="1.5"/>
+<text x="264" y="335" font-size="12.5" fill="#3fb950" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">23.0 個月</text>
+<text x="768.0" y="335" font-size="12.5" fill="#3fb950" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">現在開工</text>
+<text x="48" y="414" font-size="12.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">門檻＝等待仍然划算的最大專案大小；由降價速度、鎖定 θ、努力成本 κ 決定。</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-label="拆開來看：只有三個數字在決定要不要睡｜W 是量、θ 是鎖定、κ 是成本——「該不該等」被化成一句可以算的話" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="458.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">拆開來看：只有三個數字在決定要不要睡</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">W 是量、θ 是鎖定、κ 是成本——「該不該等」被化成一句可以算的話</text>
+<rect x="48" y="116" width="256" height="196" rx="12" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<text x="68" y="150" font-size="15.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">W　專案大小</text>
+<text x="68" y="174" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">用今天的工具要做幾個月</text>
+<text x="68" y="210" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">11 種規模都測過</text>
+<text x="68" y="234" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">從 2 週到 3 年</text>
+<text x="68" y="258" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">W 越大，等待越划算</text>
+<rect x="322" y="116" width="256" height="196" rx="12" fill="#1c2230" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="342" y="150" font-size="15.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ　鎖定 lock-in</text>
+<text x="342" y="174" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">開工後，後來的進步還進不進來</text>
+<text x="342" y="210" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ=1　綁進權重、硬件</text>
+<text x="342" y="234" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ=0　資料、測試、證明</text>
+<text x="342" y="258" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">θ&lt;0　邊做邊學會</text>
+<rect x="596" y="116" width="256" height="196" rx="12" fill="#1c2230" stroke="#fbbf2466" stroke-width="1.5"/>
+<text x="616" y="150" font-size="15.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">κ　努力成本</text>
+<text x="616" y="174" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">一個月的工作等於延後幾個月</text>
+<text x="616" y="210" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">κ=0　只在乎完工日期</text>
+<text x="616" y="234" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">κ=1　工等於錢與機會</text>
+<text x="616" y="258" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">κ 越大，門檻越低</text>
+<rect x="48" y="336" width="804" height="100" rx="12" fill="#161b22" stroke="#2dd4bf66" stroke-width="1.5"/>
+<text x="72" y="370" font-size="14.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">等待划不划算，只由這三個數字決定</text>
+<text x="72" y="398" font-size="13" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">W 大於門檻 → 先睡；W 小於門檻 → 現在開工。門檻由 θ 與 κ 算出來。</text>
+<text x="72" y="422" font-size="13" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">門檻是一個「大小」，不是日曆上的一天——這是整篇論文最實用的一句。</text>
+</svg>

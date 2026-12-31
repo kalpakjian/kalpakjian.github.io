@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="依大小決定，比事先訂一個日期好得多｜34 條價格史 × 11 種規模 × 3 種鎖定 × 3 種努力成本" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="438.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">依大小決定，比事先訂一個日期好得多</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">34 條價格史 × 11 種規模 × 3 種鎖定 × 3 種努力成本</text>
+<path d="M 250 130 L 250 280" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="238" y="175" font-size="13.5" fill="#e6edf3" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">依大小決定（論文規則）</text>
+<rect x="250" y="150" width="410.0" height="40" rx="8" fill="#2dd4bf1a" stroke="#2dd4bf88" stroke-width="1.5"/>
+<rect x="605.0" y="150" width="55.0" height="40" rx="8" fill="#2dd4bf66" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="672.0" y="175" font-size="13.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">71–82%</text>
+<text x="238" y="255" font-size="13.5" fill="#e6edf3" font-weight="700" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">事先訂一個固定日期</text>
+<rect x="250" y="230" width="235.0" height="40" rx="8" fill="#7d85901a" stroke="#7d859088" stroke-width="1.5"/>
+<rect x="385.0" y="230" width="100.0" height="40" rx="8" fill="#7d859066" stroke="#7d8590" stroke-width="1.5"/>
+<text x="497.0" y="255" font-size="13.5" fill="#7d8590" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">27–47%</text>
+<text x="48" y="118" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">抓到理論上最好節省的幾成</text>
+<rect x="48" y="300" width="400" height="110" rx="12" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="68" y="334" font-size="14" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">差在哪裡</text>
+<text x="68" y="362" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">固定日期不看實際出了什麼模型：可能在大降價</text>
+<text x="68" y="384" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">之後多睡，也可能在降價前一刻醒來。</text>
+<rect x="460" y="300" width="400" height="110" rx="12" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="480" y="334" font-size="14" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">一直等也不行</text>
+<text x="480" y="362" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">1 個月的專案等到下一個模型，平均慢 4.6 倍；</text>
+<text x="480" y="384" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">4 個月的慢 50%；8 個月打平。</text>
+</svg>

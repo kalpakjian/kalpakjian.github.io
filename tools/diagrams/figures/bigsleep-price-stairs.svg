@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="為什麼等待可能划算：能力價格每 2.5 個月減半｜示意圖：真實價格史是階梯，這裡畫的是 34 條歷史的平均節奏" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="498.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">為什麼等待可能划算：能力價格每 2.5 個月減半</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">示意圖：真實價格史是階梯，這裡畫的是 34 條歷史的平均節奏</text>
+<path d="M 110 140 L 650 140" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="144" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$100</text>
+<path d="M 110 188 L 650 188" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="192" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$50</text>
+<path d="M 110 236 L 650 236" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="240" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$25</text>
+<path d="M 110 284 L 650 284" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="288" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$12.5</text>
+<path d="M 110 332 L 650 332" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="336" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$6.3</text>
+<path d="M 110 380 L 650 380" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="98" y="384" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">$3.1</text>
+<path d="M 110 140 H 210 V 188 H 310 V 236 H 410 V 284 H 510 V 332 H 610 V 380 H 650" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+<path d="M 104 396 L 650 396" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="110" y="424" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">0</text>
+<text x="230" y="424" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">3</text>
+<text x="350" y="424" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">6</text>
+<text x="470" y="424" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">9</text>
+<text x="590" y="424" font-size="12" fill="#8b949e" text-anchor="middle" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">12</text>
+<text x="636" y="424" font-size="12" fill="#8b949e" text-anchor="end" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">個月</text>
+<text x="110" y="120" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">每單位固定能力的價格（今天視為 $100）</text>
+<rect x="660" y="130" width="192" height="310" rx="12" fill="#161b22" stroke="#fbbf2466" stroke-width="1.5"/>
+<text x="676" y="162" font-size="12.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">資料怎麼來</text>
+<text x="676" y="188" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・34 條價格史</text>
+<text x="676" y="208" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・119 次降價</text>
+<text x="676" y="228" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・3 個公開來源</text>
+<text x="676" y="248" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">　Epoch AI　14 條</text>
+<text x="676" y="268" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">　Aider 排行榜　12 條</text>
+<text x="676" y="288" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">　mini-SWE-agent　8 條</text>
+<path d="M 676 306 L 844 306" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="676" y="332" font-size="12.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">每 2.5 個月減半</text>
+<text x="676" y="356" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">95% 區間 2.2–2.8 個月</text>
+<text x="676" y="376" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">一年後：$100 → 約 $3.5</text>
+<text x="676" y="396" font-size="11.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">階梯式：每月平均省 14%</text>
+<text x="676" y="416" font-size="11.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">（平滑趨勢是 28%）</text>
+<text x="110" y="470" font-size="12.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">降價是階梯，不是斜坡：等的時候，可能碰上很久沒有更便宜的新模型。</text>
+</svg>

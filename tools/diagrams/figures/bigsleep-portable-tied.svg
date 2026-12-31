@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 536" role="img" aria-label="兩種工作：搬得走的，和搬不走的｜可攜帶的成果換模型還能用，所以該現在做；綁定的成果換模型就作廢，所以值得等" style="width:100%;height:auto;display:block">
+<rect x="0.75" y="0.75" width="898.5" height="534.5" rx="16" fill="#0d1117" stroke="#222b36" stroke-width="1.5"/>
+<text x="48" y="52" font-size="25" fill="#e6edf3" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">兩種工作：搬得走的，和搬不走的</text>
+<text x="48" y="82" font-size="14.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">可攜帶的成果換模型還能用，所以該現在做；綁定的成果換模型就作廢，所以值得等</text>
+<rect x="48" y="116" width="400" height="200" rx="12" fill="#1c2230" stroke="#2dd4bf66" stroke-width="1.5"/>
+<text x="68" y="150" font-size="15" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">可攜帶　portable　θ=0</text>
+<text x="68" y="174" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">換了模型還能直接用</text>
+<text x="68" y="206" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・問題陳述、驗證過的證明</text>
+<text x="68" y="228" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・資料、測試、評測</text>
+<text x="68" y="250" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・大部分 scaffold（外掛框架）</text>
+<text x="68" y="288" font-size="13.5" fill="#2dd4bf" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">⇒ 現在就該做</text>
+<rect x="460" y="116" width="400" height="200" rx="12" fill="#1c2230" stroke="#fbbf2466" stroke-width="1.5"/>
+<text x="480" y="150" font-size="15" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">綁定型　tied　θ=1</text>
+<text x="480" y="174" font-size="12" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">換了模型就作廢</text>
+<text x="480" y="206" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・自己訓的模型權重</text>
+<text x="480" y="228" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・綁在固定硬件上的東西</text>
+<text x="480" y="250" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・多數要重跑一次</text>
+<text x="480" y="288" font-size="13.5" fill="#fbbf24" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">⇒ 值得等</text>
+<rect x="48" y="340" width="804" height="176" rx="12" fill="#161b22" stroke="#58a6ff66" stroke-width="1.5"/>
+<text x="72" y="374" font-size="14.5" fill="#58a6ff" font-weight="700" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">專用系統能撐多久？SWE-bench 的實測</text>
+<text x="72" y="402" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・91 個系統（76 個 scaffold、15 個微調）自 2024 年 11 月起提交</text>
+<text x="72" y="426" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・scaffold 中位保存期 2.8 個月；微調系統對上開源權重模型 1.8 個月</text>
+<text x="72" y="450" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・榜首紀錄：一半在 11 天內被別人打破</text>
+<text x="72" y="474" font-size="12.5" fill="#e6edf3" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・只靠更好的模型，通用 agent 2.3 個月就追平 → 保存期短是可預期的</text>
+<text x="72" y="498" font-size="12.5" fill="#8b949e" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">・留意：scaffold 的優勢有一部分可能只是對 benchmark 調參</text>
+</svg>
