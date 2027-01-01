@@ -366,6 +366,6 @@ banner_img: /img/covers/big-sleep-theory-zh.png
 | 中文讀後感（入門版） | [lukehou](https://lukehou.com/insights/ai-big-sleep-theory-learning) | 早期中文整理，適合入門；數字以論文為準 |
 
 > <strong>查證說明</strong>：本文數據於 2027-01-01 直接讀取 arXiv 摘要與 HTML 全文核對；價格衰減、門檻與保存期都是論文對 2024–2026 資料的估計，會隨新模型改變。<br />
-> <strong>封面與圖表</strong>：封面是手繪 SVG 算圖（不含文字），沒有動用需要 VRAM 的影像模型；內文六張圖也都是手繪內嵌 SVG——含中文標籤的圖表交給 AI 生圖只會爛成方塊。
+> <strong>封面與圖表</strong>：封面由本機 ComfyUI 的 Qwen-Image 2.1 生成（1344×768、刻意不含文字，seed 7303）；內文六張圖都是手繪內嵌 SVG——含中文標籤的圖表交給 AI 生圖只會爛成方塊。
 
 | 研究團隊做難題 benchmark | — | 0 | — | 現在開工，題目要夠硬 | FrontierMath Tier 4 已被最新模型拿到 100%；68 個 Erdős 問題，最好的模型只解了 37% |
