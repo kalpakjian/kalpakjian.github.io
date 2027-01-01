@@ -12,13 +12,15 @@ tags:
   - RTX 4090
   - TensorRT
   - PowerShell
+  - VR
 index_img: /img/covers/kiyo-ltx-mosaic-restore-zh.png
 banner_img: /img/covers/kiyo-ltx-mosaic-restore-zh.png
 ---
 
 > 一句話：<strong>馬賽克不是被「還原」，是被「重新畫出來」</strong>。<br />
 > 這篇把一條 2 小時的 1080p 影片，從安裝、設定到批次執行的整套路徑寫完：累計實測 26 條片、53.5 小時影片、加權平均 1.02× 片長。<br />
-> 最有用的一條定律：<strong>覆蓋率每多 10 個百分點，耗時倍數就多約 0.4×</strong>，以及七個會讓你白跑好幾小時的坑。
+> 最有用的一條定律：<strong>覆蓋率每多 10 個百分點，耗時倍數就多約 0.4×</strong>，以及七個會讓你白跑好幾小時的坑。<br />
+> VR180 立體片另開一節：8K 的倍數是<strong>片長 × 5.6</strong>、一個只在 10-bit HEVC 才會中的崩潰，以及怎樣用前置檢查先把片篩過一遍。
 
 ## 先講人話：馬賽克抹掉的是「資訊」
 
@@ -479,6 +481,51 @@ kukkiri restore in.mp4 -o out.mp4 --model kiyo-ltx-v1.2 --sensitivity high --ltx
 2. <strong>`--bitrate 8`</strong>：來源只有 4 Mbps，預設輸出跟來源同碼率 → 剛生成的細節再被壓糊一次。
    拉高碼率檔案約 2×；不追求就保持 `--quality same`。
 3. <strong>`--ltx-strength 0.7–0.85`</strong>：大區塊會「發明」細節或變形時往下調，但太低會殘留塊狀。
+
+## VR180 立體片：倍數 5.6×、一個 10-bit 崩潰、一個篩片辦法
+
+VR 片是另一條路：畫面是左右兩個方形眼（180° side-by-side，一定 2:1），每隻眼各自打格、各自偵測。kukkiri 用 `--vr sbs`：
+
+```powershell
+kukkiri restore SIVR-505-1.mp4 -o SIVR-505-1.LTX.mp4 --model kiyo-ltx-v1.2 ^
+  --sensitivity high --vr sbs --ltx-strength 1.0 --ltx-min-size 9
+```
+
+| VR 專屬 | 內容 |
+|---|---|
+| 版面 | 2:1 左右眼：4096×2048（4K）、8192×4096（8K）、7680×3840 |
+| 偵測 | 另用一個 VR detector（`kiyo-vr-v1`，首次下載約 210 MB 到 `weights\vr`），兩隻眼分開搜、還原框不跨眼 |
+| 魚眼打格 | 有些片商先在魚眼影像上打格（格仔向每隻眼底部彎成扇形）→ 加 `--vr-lens fisheye`；其餘用預設 `equirect` |
+| 硬件 | `--vr` 的 kiyo-ltx 要 <strong>16 GB VRAM</strong>（v0.19.9 之前是 32 GB）；4K 以上畫面改放系統 RAM：6K 多約 7 GB、8K 多約 14 GB |
+| 幀率 | 來源 59.94 fps → 預設輸出 29.97 fps（`--keep-fps` 保留，耗時約 2×） |
+| 輸出 | 任一邊大於 4096 會自動轉 HEVC；VR 忽略 `--max-1080p`，碼率上限 80 Mbit/s |
+| 臉 | 一樣不還原：SIVR-505 兩段各留 4 個、5 個 face mosaic |
+
+### 實測：8K VR 兩段、4,192 秒片長 → 23,536 秒
+
+| | SIVR-505-1 | SIVR-505-2 |
+|---|---|---|
+| 規格 | 8192×4096、hevc 10-bit、1,195 s | 8192×4096、hevc 10-bit、2,997 s |
+| 前置檢查 | mosaic 53.4%、uncensored 0.0% | mosaic 65.0%、uncensored 0.2% |
+| 還原幀 | 19,870 / 35,819（55%） | 68,719 / 89,831（76%） |
+| 耗時 | 5,992 s（1.7×） | 17,544 s（5.9×） |
+| 成品 | 5.54 GB、39.8 Mbps | 13.56 GB、38.9 Mbps |
+
+- 8K VR 的倍數是 <strong>片長 × 5.6</strong>（23,536 ÷ 4,192）——同一張卡做 1080p 是 1.02×，慢五倍多。
+- 還原速率：8K VR 約 <strong>3.9 還原幀/秒</strong>；4K VR 樣本（4096×2048、715 幀 / 152 s）4.7 幀/秒 → 解析度只差約兩成，真正決定時間的是覆蓋率（跟一般片同一條定律）。
+- 排程上：一條 8K VR 一小時片大約要一晚（5.6× 片長），4K VR 17 分鐘一段約 15 分鐘；一晚一條就好。
+
+### 三個 VR 才遇到的坑
+
+| 現象 | 原因 | 修法 |
+|---|---|---|
+| 8K 片一開跑就 `ValueError: given array strides not a multiple of the element byte size` | 來源是 <strong>hevc yuv420p10le</strong>；NVDEC 對 10-bit 回傳 uint16（typestr `u2`）RGB，strides 是「元素」單位（`[24576, 3, 1]`），`torch.as_tensor` 當成 byte → 每維 ×3 對 uint16 不合法。4K h264 yuv420p 沒這問題 | `video_io_gpu.py::_frame_to_tensor` 加 6 行：typestr 是 `u2` 時 stride×2、再取高位 byte（16 位值 = 8 位值 × 257；實測 max 22371 ≈ 87×257，對 ffmpeg 8-bit 平均差 2.63）。注意 torch 不支援 uint16 的 `>>`（`"rshift_cuda" not implemented for 'UInt16'`），所以用 view 成 uint8 取高位，不要移位 |
+| VR kiyo-ltx 開不起來或一跑就 OOM | 同一張卡的 ComfyUI 常駐模型吃 22.8 GB VRAM（只剩 1.8 GB，而 VR 要 16 GB） | 不用殺 server：`POST http://127.0.0.1:8188/free`，body `{"unload_models":true,"free_memory":true}`，即時卸載（used 由 22.3 GB 掉回 1.9 GB） |
+| 想整批跑，但 953 小時跑不完 | 646 個標題、8,948 GB，全跑要幾千 GPU 小時；而且不是每個都有東西可還原 | 先用 kukkiri 自己的 keyframe gate 篩：`kukkiri.gate.scan_keyframes(path, detector_checkpoint(weights))` 一條 8K 約 73–94 秒（還原同一條要 4.9 小時），回傳 `mosaic_frac` / `restorable`。實測四條：72.3%、68.4%、26.0%、23.3% 可還原，16.6% 被判 already remastered 直接跳過 |
+
+順手記一下這個 VR 庫的體檢結果（`ffprobe` 掃 1,755 個檔）：8K 佔 698 小時（73%）、4K 183 小時、其餘零碎；
+48 個檔是 <strong>vp9</strong>（18 個標題，未驗能不能走 NVDEC 這條）、8 個標題（18 個檔）根本不是 2:1（包括 1920×1080、2160×2160、直式 2160×3840）——
+先剔除再跑，否則 `--vr sbs` 只會白等。
 
 ## 七個真的踩過的坑
 
